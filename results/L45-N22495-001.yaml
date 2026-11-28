@@ -1,0 +1,134 @@
+request: L45-N22495-001
+type: contrast
+outcome: confirmed
+reason: null
+summary:
+  threshold: 2.392799139022827
+  pairs_in_predicted_direction: 1.0
+  mean_diff: 53.24013671875
+  mean_diff_needed: 1.1963995695114136
+per_prompt:
+- high: We have had some incredible artists teach here[[ over]] the years.
+  low: Students usually get much better at drawing here[[ over]] time.
+  act_high: 73.5
+  act_low: -0.435546875
+  diff: 73.935546875
+- high: She has served on several local boards[[ over]] the years.
+  low: Her influence on local boards tends to grow[[ over]] time.
+  act_high: 60.5
+  act_low: -5.40625
+  diff: 65.90625
+- high: The old bridge has carried millions of cars[[ over]] the years.
+  low: The old bridge will weaken slowly[[ over]] time.
+  act_high: 20.25
+  act_low: -6.15625
+  diff: 26.40625
+- high: I have met many interesting people at this cafe[[ over]] the years.
+  low: People at this cafe slowly become friends[[ over]] time.
+  act_high: 59.5
+  act_low: -1.8359375
+  diff: 61.3359375
+- high: Our family has lived in three different cities[[ over]] the years.
+  low: The city's population is expected to rise[[ over]] time.
+  act_high: 31.0
+  act_low: -3.90625
+  diff: 34.90625
+- high: The coach has trained hundreds of young players[[ over]] the years.
+  low: Young players will build their strength[[ over]] time.
+  act_high: 43.75
+  act_low: -13.125
+  diff: 56.875
+- high: My grandmother has collected hundreds of recipes[[ over]] the years.
+  low: The flavor of this sauce deepens[[ over]] time.
+  act_high: 35.75
+  act_low: -10.0
+  diff: 45.75
+- high: He has written dozens of songs about the sea[[ over]] the years.
+  low: Songs about the sea tend to change[[ over]] time.
+  act_high: 47.75
+  act_low: 2.0
+  diff: 45.75
+- high: The company has hired thousands of workers[[ over]] the years.
+  low: The company plans to cut its costs gradually[[ over]] time.
+  act_high: 19.0
+  act_low: -6.1875
+  diff: 25.1875
+- high: We have seen many storms hit this coast[[ over]] the years.
+  low: The coast will slowly erode[[ over]] time.
+  act_high: 49.5
+  act_low: -9.25
+  diff: 58.75
+- high: Many doctors have worked in this clinic[[ over]] the years.
+  low: Doctors can track a patient's blood pressure[[ over]] time.
+  act_high: 55.0
+  act_low: -15.4375
+  diff: 70.4375
+- high: The teacher has taught thousands of children to read[[ over]] the years.
+  low: Children learn to read more quickly[[ over]] time.
+  act_high: 30.375
+  act_low: -8.375
+  diff: 38.75
+- high: This garden has given us countless tomatoes[[ over]] the years.
+  low: This garden will fill in nicely[[ over]] time.
+  act_high: 55.75
+  act_low: -6.0625
+  diff: 61.8125
+- high: I have made many friends in this choir[[ over]] the years.
+  low: The choir's sound should get richer[[ over]] time.
+  act_high: 45.0
+  act_low: -5.34375
+  diff: 50.34375
+- high: The museum has shown thousands of paintings[[ over]] the years.
+  low: Scientists can monitor how the paint fades[[ over]] time.
+  act_high: 46.5
+  act_low: -11.375
+  diff: 57.875
+- high: Our team has won a few prizes[[ over]] the years.
+  low: Our team's results will be compared[[ over]] time.
+  act_high: 57.0
+  act_low: -7.8125
+  diff: 64.8125
+- high: My uncle has repaired hundreds of old radios[[ over]] the years.
+  low: My uncle will repair these old radios[[ over]] the weekend.
+  act_high: 53.0
+  act_low: -3.015625
+  diff: 56.015625
+- high: The library has lent out millions of books[[ over]] the years.
+  low: The library will lend out these books[[ over]] the next month.
+  act_high: 47.25
+  act_low: -1.7421875
+  diff: 48.9921875
+- high: The village has hosted many fairs[[ over]] the years.
+  low: The village fair will run[[ over]] the course of a week.
+  act_high: 54.5
+  act_low: -4.125
+  diff: 58.625
+- high: She has taught dozens of workshops here[[ over]] the years.
+  low: She hung a banner[[ over]] the door of the workshop.
+  act_high: 61.0
+  act_low: -1.3359375
+  diff: 62.3359375
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: d7ac6bb80d58135e3584592daedef0d3a387d085
+request_commit: eef0368746af10108acb7ce15d9cb16f6aa2dea7
+gpu: NVIDIA H200
+date: '2026-11-28'
+seconds: 2.3
+atlas_stats:
+  n: 9995501.0
+  mean: 0.10190420597791672
+  std: 0.6208741068840027
+  frac_pos: 0.625653088092804
+  max: 87.5
+  min: -23.125
+  scale_abs_p999: 6.853895664215088
+  pos_q5: 0.1794346272945404
+  pos_q9: 0.5573060512542725
+  pos_q99: 2.392799139022827
+  pos_q999: 8.737883567810059
+  pos_q9999: 25.028654098510742
+  neg_q5: 0.11039991676807404
+  neg_q9: 0.4371444880962372
+  neg_q99: 1.7309370040893555
+  neg_q999: 3.889051914215088
+  neg_q9999: 8.058422088623047
