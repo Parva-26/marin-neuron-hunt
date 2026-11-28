@@ -1,0 +1,135 @@
+request: L63-N11058-001
+type: activation-test
+outcome: refuted
+reason: null
+summary:
+  threshold: 637.8043823242188
+  should_fire_above: 0.0
+  should_not_fire_below: 1.0
+  auroc: 0.6388888888888888
+  should_fire_mean: 202.5
+  should_not_fire_mean: 135.70833333333334
+per_prompt:
+- group: should_fire
+  prompt: Patent US8201977[[,]] granted in 2007, covers a packet-routing method with 24 enumerated claims and two figures.
+  token: ','
+  act: 129.0
+- group: should_fire
+  prompt: The appeal docket numbered [[374]] of the third circuit was decided together with two related cases in the same
+    term.
+  token: '374'
+  act: 412.0
+- group: should_fire
+  prompt: Paragraph [[004]] of the patent application describes the prior art in microwave antenna arrays, citing three earlier
+    filings.
+  token: '004'
+  act: 209.0
+- group: should_fire
+  prompt: See the register of actions[[:]] all filings in case 1618364 are listed under the third-circuit docket.
+  token: ':'
+  act: 181.0
+- group: should_fire
+  prompt: The terms of service were revised on [[536]] separate occasions according to the archived snapshots of the hosting
+    page.
+  token: '536'
+  act: 149.0
+- group: should_fire
+  prompt: The statute was amended in section [[230]] of title 35, adding a paragraph on provisional rights for patent holders.
+  token: '230'
+  act: 100.0
+- group: should_fire
+  prompt: The patent bibliography lists US7390894[[,]] US8201977, and four foreign equivalents in alphabetical order.
+  token: ','
+  act: 116.5
+- group: should_fire
+  prompt: Entry [[972]] of the index references the privacy-policy revision history preserved by the hosting archive.
+  token: '972'
+  act: 346.0
+- group: should_fire
+  prompt: The legal brief ran to [[340]] pages, most of them appendices and tables of authorities.
+  token: '340'
+  act: 117.0
+- group: should_fire
+  prompt: The connector housing[[,]] as shown in Fig. 5 of the cited patent, carries the signal pins on its upper face.
+  token: ','
+  act: 100.5
+- group: should_fire
+  prompt: Claims [[603]] through 609 were rejected in the office action for obviousness over the cited prior art.
+  token: '603'
+  act: 178.0
+- group: should_fire
+  prompt: The docket sheet lists motion [[996]] filed by the defendant, seeking judgment on the pleadings under rule 12.
+  token: '996'
+  act: 392.0
+- group: should_not_fire
+  prompt: The court[[ reviewed]] the earlier ruling before issuing its opinion on the pending motion.
+  token: Ġreviewed
+  act: 204.0
+- group: should_not_fire
+  prompt: Under the[[ terms]] of the agreement, both parties must give thirty days notice before termination.
+  token: Ġterms
+  act: 106.5
+- group: should_not_fire
+  prompt: The patent examiner rejected the[[ claims]] as obvious over the combined teachings of the cited references.
+  token: Ġclaims
+  act: 118.5
+- group: should_not_fire
+  prompt: Counsel for the[[ plaintiff]] filed a response within the statutory period after the answer was served.
+  token: Ġplaintiff
+  act: 202.0
+- group: should_not_fire
+  prompt: The opinion was[[ issued]] without a published dissent and without a petition for rehearing.
+  token: Ġissued
+  act: 156.0
+- group: should_not_fire
+  prompt: Jurisdiction rests with the[[ circuit]] court under the removal statute invoked by the defendant.
+  token: Ġcircuit
+  act: 133.0
+- group: should_not_fire
+  prompt: The appendix contains the[[ tables]] of authorities and the exhibits admitted at trial.
+  token: Ġtables
+  act: 148.0
+- group: should_not_fire
+  prompt: The district court granted summary[[ judgment]] for the defendant on all counts of the complaint.
+  token: Ġjudgment
+  act: 101.0
+- group: should_not_fire
+  prompt: The policy governs[[ users]] of the hosting service and the data they store on its servers.
+  token: Ġusers
+  act: 101.0
+- group: should_not_fire
+  prompt: The brief argues the[[ statute]] unambiguously covers the conduct at issue in this case.
+  token: Ġstatute
+  act: 125.0
+- group: should_not_fire
+  prompt: The register was[[ updated]] after the petition for rehearing was denied by the panel.
+  token: Ġupdated
+  act: 177.0
+- group: should_not_fire
+  prompt: The opinion addresses[[ standing]] before reaching the merits of the constitutional claim.
+  token: Ġstanding
+  act: 56.5
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: d7ac6bb80d58135e3584592daedef0d3a387d085
+request_commit: d1b3de5ef42b9864177f4caed16b20a75a1661e9
+gpu: NVIDIA H200
+date: '2026-11-28'
+seconds: 2.4
+atlas_stats:
+  n: 9995501.0
+  mean: 82.20159149169922
+  std: 158.93667602539062
+  frac_pos: 0.9231055974960327
+  max: 10368.0
+  min: -498.0
+  scale_abs_p999: 1980.956787109375
+  pos_q5: 66.11690521240234
+  pos_q9: 174.65760803222656
+  pos_q99: 637.8043823242188
+  pos_q999: 1980.956787109375
+  pos_q9999: 5674.22119140625
+  neg_q5: 15.39926528930664
+  neg_q9: 126.3462905883789
+  neg_q99: 261.7994689941406
+  neg_q999: 392.4189758300781
+  neg_q9999: 425.5065612792969
