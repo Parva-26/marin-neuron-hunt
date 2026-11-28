@@ -1,0 +1,392 @@
+request: L40-N10819-003
+type: ablation
+outcome: confirmed
+reason: null
+summary:
+  mode: zero
+  metric: next-token-logprob
+  predicted_effect: -0.05
+  effect: -0.0674549788236618
+  baseline_p95_in_predicted_direction: 5.2974497278531204e-05
+  baseline_p95_in_opposite_direction: 0.0060385894030332565
+  baseline_mean: 0.0030038062979777648
+  baseline_n: 100
+  beats_baseline: true
+  at_least_half_predicted: true
+per_prompt:
+- prompt: At the field station, two botanists compared their observations of rare plants. During the debrief, they described
+    what they had learned[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 17.0
+  clean_metric: -1.439253330230713
+  change: -0.07934427261352539
+- prompt: Two mechanics demonstrated different ways to locate an engine fault. At the end of the session, they summarized
+    what they had learned[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 38.25
+  clean_metric: -0.5649132132530212
+  change: -0.11502218246459961
+- prompt: During rehearsal, two violinists exchanged suggestions about phrasing and tempo. Afterward, they discussed what
+    they had learned[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 37.75
+  clean_metric: -0.8729678392410278
+  change: -0.08640909194946289
+- prompt: At the coding club, two students traded debugging strategies and corrected their mistakes. They explained what they
+    had learned[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 8.0
+  clean_metric: -2.618318557739258
+  change: -0.05657839775085449
+- prompt: Two architects examined their competing designs and offered detailed critiques. Both noted the advice they had received[[
+    from]]
+  token: Ġfrom
+  clean_acts:
+  - 0.283203125
+  clean_metric: -5.32707405090332
+  change: 0.0059967041015625
+- prompt: At the clinic, two nurses compared how they handled difficult patient handovers. They recounted the advice they
+    had received[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 0.85546875
+  clean_metric: -5.535769462585449
+  change: -0.02419281005859375
+- prompt: During a writing workshop, two poets reviewed drafts and suggested revisions. They reflected on the advice they
+    had received[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 2.90625
+  clean_metric: -4.945036888122559
+  change: -0.036299705505371094
+- prompt: Two rowing coaches compared their training plans and discussed weaknesses. They recorded the advice they had received[[
+    from]]
+  token: Ġfrom
+  clean_acts:
+  - 0.3984375
+  clean_metric: -4.825953960418701
+  change: -0.010253429412841797
+- prompt: At a community garden, two volunteers compared planting layouts and offered improvements. They later explained the
+    ideas they had borrowed[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 36.5
+  clean_metric: -0.7345325946807861
+  change: -0.12863022089004517
+- prompt: Two software designers debated navigation patterns for their apps and sketched alternatives. They discussed ideas
+    they had borrowed[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 13.125
+  clean_metric: -2.626070499420166
+  change: -0.15705418586730957
+- prompt: At the museum, two curators exchanged suggestions for a new exhibition. They listed the ideas they had borrowed[[
+    from]]
+  token: Ġfrom
+  clean_acts:
+  - 26.375
+  clean_metric: -0.9431734681129456
+  change: -0.031614482402801514
+- prompt: During a robotics workshop, two teams of students traded sensor-calibration methods. They documented the ideas they
+    had borrowed[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 60.5
+  clean_metric: -0.538663923740387
+  change: -0.1803017258644104
+- prompt: Two photographers examined their portfolios together and suggested new framing choices. They talked about the inspiration
+    they had taken[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 18.875
+  clean_metric: -2.202392578125
+  change: -0.03455018997192383
+- prompt: At a theater rehearsal, two actors exchanged approaches to their roles. After rehearsal, they discussed the inspiration
+    they had drawn[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 39.5
+  clean_metric: -0.759550154209137
+  change: -0.07360988855361938
+- prompt: Two urban planners compared proposals for public squares and challenged the assumptions behind them. They wrote
+    about the inspiration they had drawn[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 3.859375
+  clean_metric: -4.593551158905029
+  change: -0.06226396560668945
+- prompt: During a cooking workshop, two chefs demonstrated contrasting preparation techniques. They described the inspiration
+    they had taken[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 8.25
+  clean_metric: -2.9637365341186523
+  change: -0.022459983825683594
+- prompt: At the repair cafe, two bicycle technicians showed each other efficient ways to adjust gears. They shared the practical
+    tips they had picked up[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 7.09375
+  clean_metric: -2.5637660026550293
+  change: -0.08429861068725586
+- prompt: Two librarians compared methods for organizing a crowded archive. They wrote down the practical tips they had picked
+    up[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 11.9375
+  clean_metric: -2.1059532165527344
+  change: -0.11055541038513184
+- prompt: During the mapping exercise, two surveyors demonstrated alternative ways to check measurements. They recalled the
+    practical tips they had picked up[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 5.15625
+  clean_metric: -3.309638023376465
+  change: -0.03319692611694336
+- prompt: At the ceramics studio, two potters exchanged techniques for handling delicate clay. They discussed the practical
+    tips they had picked up[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 12.8125
+  clean_metric: -2.6801323890686035
+  change: -0.06129264831542969
+- prompt: Two linguists reviewed their translations and questioned ambiguous word choices. They explained how they used the
+    feedback they had received[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 1.015625
+  clean_metric: -5.044328689575195
+  change: -0.06386566162109375
+- prompt: At the science fair, two student teams critiqued one another's experimental displays. They discussed the feedback
+    they had received[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 5.0
+  clean_metric: -4.280209064483643
+  change: 0.02120065689086914
+- prompt: Two ecologists reviewed competing habitat surveys and offered concrete corrections. They revised their reports using
+    the feedback they had received[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 9.75
+  clean_metric: -2.681769371032715
+  change: -0.09462356567382812
+- prompt: During a peer-review session, two mathematicians checked each other's proofs and suggested improvements. They summarized
+    the feedback they had received[[ from]]
+  token: Ġfrom
+  clean_acts:
+  - 13.125
+  clean_metric: -2.0998623371124268
+  change: -0.09969949722290039
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: d7ac6bb80d58135e3584592daedef0d3a387d085
+request_commit: 67094e57fb9f3eedf35bb5b8caf68e3a7fe13416
+gpu: NVIDIA H200
+date: '2026-11-28'
+seconds: 13.7
+baseline_sets:
+- - L40-N11722
+- - L40-N26160
+- - L40-N13069
+- - L40-N21696
+- - L40-N14231
+- - L40-N3066
+- - L40-N8202
+- - L40-N21038
+- - L40-N13693
+- - L40-N15756
+- - L40-N25780
+- - L40-N10409
+- - L40-N8632
+- - L40-N12446
+- - L40-N27622
+- - L40-N2710
+- - L40-N20937
+- - L40-N27432
+- - L40-N4607
+- - L40-N21876
+- - L40-N15892
+- - L40-N1239
+- - L40-N27239
+- - L40-N23995
+- - L40-N9847
+- - L40-N12302
+- - L40-N9561
+- - L40-N676
+- - L40-N16309
+- - L40-N19002
+- - L40-N19713
+- - L40-N18327
+- - L40-N25902
+- - L40-N9594
+- - L40-N12313
+- - L40-N17104
+- - L40-N4950
+- - L40-N15711
+- - L40-N3462
+- - L40-N9463
+- - L40-N6802
+- - L40-N23359
+- - L40-N9734
+- - L40-N17023
+- - L40-N22254
+- - L40-N16074
+- - L40-N408
+- - L40-N8663
+- - L40-N1418
+- - L40-N6813
+- - L40-N1089
+- - L40-N8319
+- - L40-N602
+- - L40-N9774
+- - L40-N8309
+- - L40-N21577
+- - L40-N4269
+- - L40-N9088
+- - L40-N5614
+- - L40-N5282
+- - L40-N2663
+- - L40-N26380
+- - L40-N8516
+- - L40-N18869
+- - L40-N10229
+- - L40-N14659
+- - L40-N4569
+- - L40-N11166
+- - L40-N20996
+- - L40-N12667
+- - L40-N12629
+- - L40-N6434
+- - L40-N17826
+- - L40-N20215
+- - L40-N10335
+- - L40-N13841
+- - L40-N12107
+- - L40-N14820
+- - L40-N11845
+- - L40-N19437
+- - L40-N25832
+- - L40-N17448
+- - L40-N22964
+- - L40-N9719
+- - L40-N20733
+- - L40-N5127
+- - L40-N11395
+- - L40-N15466
+- - L40-N21760
+- - L40-N5490
+- - L40-N16877
+- - L40-N27337
+- - L40-N27167
+- - L40-N17880
+- - L40-N9566
+- - L40-N3021
+- - L40-N14188
+- - L40-N17006
+- - L40-N8900
+- - L40-N17090
+baseline_effects:
+- 0.0020631402730941772
+- 0.003565107782681783
+- 0.004286979635556539
+- 0.00350777804851532
+- 0.004867742458979289
+- -0.0003541832168896993
+- 0.001240849494934082
+- 0.0038039510448773703
+- 0.004221022129058838
+- 0.004425577819347382
+- 0.0015380481878916423
+- 0.005280718207359314
+- 0.002238603929678599
+- 0.0022283469637235007
+- 0.0015555347005526225
+- -0.0005250647664070129
+- 0.00571951021750768
+- 0.0038143768906593323
+- -0.00011579692363739014
+- 0.0027674163381258645
+- 0.0009464795390764872
+- 0.0018013914426167805
+- 0.002383321523666382
+- 0.004472864170869191
+- 0.00034185995658238727
+- 0.003962603708108266
+- 0.0022293031215667725
+- 0.006037500997384389
+- 0.0001829142371813456
+- 0.0012663081288337708
+- 0.0010493571559588115
+- -4.966805378595988e-05
+- 0.002244641383488973
+- 0.003080954154332479
+- 0.0040220096707344055
+- 0.0014772390325864155
+- 0.0028091147541999817
+- 0.0008876745899518331
+- 0.0010725607474644978
+- 0.005705232421557109
+- 0.006059269110361735
+- 0.004979756971200307
+- 0.0009657939275105795
+- 0.0027346760034561157
+- 0.005971158544222514
+- 0.004982742170492808
+- 0.0027449652552604675
+- 0.0024993146459261575
+- 0.0030919785300890603
+- 0.00721923013528188
+- 0.0014379049340883892
+- 0.0020886833469072976
+- 0.006350216766198476
+- 0.00483417014280955
+- 0.0016419564684232075
+- 0.005158975720405579
+- 0.0025022526582082114
+- 0.0030589004357655845
+- 0.0037118693192799888
+- 0.003658143182595571
+- 0.004730507731437683
+- 0.00042088329792022705
+- 0.005076847970485687
+- 0.0023348405957221985
+- -0.0006957004467646281
+- 0.005931066970030467
+- 0.0033458073933919272
+- 0.0015635713934898376
+- 0.00473777453104655
+- 0.0053945183753967285
+- 0.005658835172653198
+- 0.0033857300877571106
+- 0.0025503461559613547
+- 0.002320908010005951
+- 0.0028267080585161843
+- 0.0034026876091957092
+- 0.00032326579093933105
+- 0.004382637639840444
+- 0.0035895432035128274
+- 0.0033359726270039878
+- 0.0047538553675015765
+- 0.0024112562338511148
+- 0.0014176567395528157
+- 0.005881443619728088
+- 0.00015675524870554605
+- 0.006090978781382243
+- 0.0012070213754971821
+- 0.0033955251177152
+- 0.004612982273101807
+- 0.006489502886931102
+- 0.002133086323738098
+- 0.0006369675199190775
+- 0.0013717288772265117
+- 0.004777799050013225
+- -0.0016633197665214539
+- 0.0038736785451571145
+- 0.0031114096442858377
+- 0.002602227032184601
+- 0.0013304874300956726
+- 0.0034275551637013755
