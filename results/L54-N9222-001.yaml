@@ -1,0 +1,200 @@
+request: L54-N9222-001
+type: steering
+outcome: confirmed
+reason: null
+summary:
+  k: 4.0
+  set_to: -41.094032287597656
+  effect: 1.1259361505508423
+  baseline_p95: 0.04829895079135893
+  baseline_mean: 0.005660017132759094
+  baseline_n: 100
+  effect_percentile: 1.0
+per_prompt:
+- prompt: The package on the porch contained[[ a]] gift from her aunt.
+  token: Ġa
+  act: 0.46484375
+  effect: 1.1013164520263672
+- prompt: Our neighbors recently bought[[ an]] old farmhouse.
+  token: Ġan
+  act: 0.625
+  effect: 0.8304059505462646
+- prompt: The teacher asked the class to describe[[ the]] picture.
+  token: Ġthe
+  act: 0.46875
+  effect: 1.8698558807373047
+- prompt: Before dinner, he finished reading[[ his]] book.
+  token: Ġhis
+  act: 0.8046875
+  effect: 1.307626724243164
+- prompt: The magazine ran a long piece on[[ some]] new restaurants.
+  token: Ġsome
+  act: 0.5234375
+  effect: 1.1031017303466797
+- prompt: On the way home, we passed[[ a]] bakery.
+  token: Ġa
+  act: 0.65625
+  effect: 0.9337406158447266
+- prompt: The radio program was about[[ the]] harvest.
+  token: Ġthe
+  act: 0.259765625
+  effect: 0.9985942840576172
+- prompt: At the end of the trip, they visited[[ an]] aquarium.
+  token: Ġan
+  act: 0.546875
+  effect: 1.1387557983398438
+- prompt: The email was a reminder about[[ this]] weekend.
+  token: Ġthis
+  act: 0.515625
+  effect: 1.2154111862182617
+- prompt: My cousin has always wanted[[ a]] garden.
+  token: Ġa
+  act: 0.466796875
+  effect: 1.069941520690918
+- prompt: The first chapter introduces[[ the]] main characters.
+  token: Ġthe
+  act: -0.294921875
+  effect: 1.097141981124878
+- prompt: For her birthday, she asked for[[ a]] bicycle.
+  token: Ġa
+  act: 0.4765625
+  effect: 1.1504507064819336
+- prompt: The mayor thanked[[ the]] volunteers.
+  token: Ġthe
+  act: 0.5390625
+  effect: 1.0615198612213135
+- prompt: In the morning, the fishermen checked[[ their]] nets.
+  token: Ġtheir
+  act: 0.59375
+  effect: 1.117009162902832
+- prompt: The exhibit includes[[ several]] maps.
+  token: Ġseveral
+  act: 0.12109375
+  effect: 1.1491804122924805
+- prompt: The company announced[[ its]] plans.
+  token: Ġits
+  act: 0.33203125
+  effect: 1.0195722579956055
+- prompt: Later that evening, we watched[[ a]] film.
+  token: Ġa
+  act: 0.7265625
+  effect: 1.1002159118652344
+- prompt: The guidebook recommends[[ two]] trails.
+  token: Ġtwo
+  act: 0.32421875
+  effect: 1.1649062633514404
+- prompt: The reporter asked about[[ her]] work.
+  token: Ġher
+  act: 0.2119140625
+  effect: 1.0642709732055664
+- prompt: Everyone at the table was talking about[[ the]] storm.
+  token: Ġthe
+  act: 0.29296875
+  effect: 1.025705337524414
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: 2d5c10a3d298cfc9231ff6804bae74315af3b991
+request_commit: 6d637f0e2d7dacc87f1eed945b3c7119274dfcef
+gpu: NVIDIA H200
+date: '2026-11-23'
+seconds: 7.1
+baseline_neurons:
+- 4106
+- 22120
+- 12602
+- 25037
+- 21447
+- 27251
+- 13062
+- 26855
+- 3257
+- 6534
+- 25093
+- 26888
+- 20212
+- 2414
+- 10191
+- 468
+- 23969
+- 12379
+- 16663
+- 12279
+- 6731
+- 20520
+- 18172
+- 831
+- 20251
+- 3930
+- 9298
+- 1616
+- 7378
+- 20101
+- 22244
+- 7162
+- 11051
+- 14055
+- 14947
+- 5028
+- 7458
+- 626
+- 2902
+- 25893
+- 395
+- 26070
+- 100
+- 6360
+- 4431
+- 9524
+- 12206
+- 25234
+- 13592
+- 3414
+- 27334
+- 14405
+- 8529
+- 3009
+- 20214
+- 13315
+- 13749
+- 3699
+- 5602
+- 4303
+- 5932
+- 23584
+- 22765
+- 8687
+- 283
+- 5555
+- 23522
+- 18234
+- 20665
+- 10121
+- 6487
+- 25654
+- 18424
+- 1782
+- 12751
+- 10968
+- 9428
+- 20640
+- 23706
+- 1087
+- 12143
+- 7175
+- 1967
+- 12119
+- 12254
+- 22755
+- 5082
+- 10682
+- 3923
+- 2619
+- 1687
+- 19414
+- 2939
+- 22885
+- 8751
+- 6787
+- 7430
+- 19994
+- 11798
+- 12958
