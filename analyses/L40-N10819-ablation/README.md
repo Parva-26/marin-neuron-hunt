@@ -57,5 +57,3 @@ python analyses/L40-N10819-ablation/analyze.py --check
 ```
 
 Omit `--check` to regenerate `results.json`. The script verifies the Git blob IDs of the [request](../../requests/L40-N10819-003.yaml), [ablation result](../../results/L40-N10819-003.yaml) and [contrast result](../../results/L40-N10819-002.yaml), checks prompt identity and order, and recomputes the statistics and official decision. The model, runner and request revisions are recorded in `results.json`. No GPU is required.
-
-Analysis and code: chaewon-research, with assistance from ChatGPT (GPT-6.2).
