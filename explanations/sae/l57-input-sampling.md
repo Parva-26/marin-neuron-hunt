@@ -50,5 +50,3 @@ A future training comparison could hold the architecture and token split fixed w
 ## Reproduction
 
 The [analysis directory](../../analyses/sae-l57-input-sampling/README.md) contains the unchanged executed source files, archived results, summary CSV and instructions for checking or repeating the evaluation. The original run used CPU only. The pinned SAE and atlas revisions and input hashes are stored in the result files.
-
-Author: chaewon-research. Analysis code and report drafted with GPT-6.2 assistance; the contributor executed the checkpoint evaluation locally.
