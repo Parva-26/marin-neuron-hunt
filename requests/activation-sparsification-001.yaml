@@ -86,5 +86,4 @@ outputs: Per-document loss, KL and top-1 agreement for all 28 conditions; evalua
   and document-level uncertainty, code provenance and failed-pilot records if applicable.
 by:
   github: chaewon-research
-  method: agent
-  model: GPT-6.2
+  method: human
