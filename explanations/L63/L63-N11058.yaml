@@ -1,24 +1,28 @@
 neuron: L63-N11058
 data: pilot/fineweb-1m
-label: "boilerplate digits and punctuation, URL-fragment direction"
+label: "elevated in patent/caselaw boilerplate contexts; token-type selectivity refuted"
 positive:
-  status: explained
+  status: unclear
   confidence: weak
   cue_type: mixed
   explanation: >-
-    All twelve top exemplars in this pilot are digit tokens ('268' 9920, '374' 8448, '004' 7680,
-    '536' 7584, '230' 7552, '972') or formatting punctuation (list commas up to 9536, a header
-    colon 7200, a hyphen 9152), and they sit in reference/legal/boilerplate web documents (patents,
-    caselaw, terms-of-service, privacy policies). The fineweb-10m pilot agrees (',' 10368; digit
-    strings '972', '996', '234', '340' near 10176). The dense capybara-v1 probe corroborates the
-    punctuation/format side: peak 596 at the colon of "Description:" (identical across all ten
-    animal templates), with secondary peaks at a mid-word fragment (524) and mid-word 'y' (308).
-    The logit lens pushes URL-path fragments ('/port' 0.875, '/front', '/dr', '/company'), which
-    fits the boilerplate reading.
-  fires_on: "digit tokens and formatting punctuation (list commas, header colons, hyphens), strongest in reference/legal/boilerplate documents"
-  not_on: "ordinary whole-word prose tokens in the same documents (claimed from the exemplar contrast, but the sparse tier cannot prove absence; activation test L63-N11058-001 requested)"
+    The atlas exemplars show digit tokens ('268' 9920, '374' 8448, '004' 7680, '536' 7584, '230'
+    7552, '972') and formatting punctuation (list commas up to 9536, a header colon 7200, a hyphen
+    9152) concentrated in reference/legal/boilerplate web documents (patents, caselaw,
+    terms-of-service, privacy policies), and the dense capybara-v1 probe showed punctuation peaks
+    (596 at the colon of "Description:"). The pre-registered clean-prompt activation test
+    L63-N11058-001 (results/L63-N11058-001.yaml, Station-House PR #253) REFUTED the claimed
+    digit/punctuation selectivity: 0/12 should-fire prompts reached the runner-set 637.8 threshold,
+    AUROC 0.64, and the should-not-fire prose tokens drawn from the same document types fired at
+    comparable magnitude (101-204) to the should-fire number/boilerplate tokens (100-412). What
+    survives is only that activation is elevated in this document register; the token-type story
+    does not separate groups on clean text, so the + side is downgraded to unclear. The
+    format-markup sensitivity suggested by the capybara colon peaks remains possible but
+    unconfirmed.
+  fires_on: "patent/caselaw/terms-of-service boilerplate contexts (atlas exemplar ranks 0-11); magnitude is not prompt- or token-selective on clean text"
+  not_on: "no reliable not_on: should-not-fire prose tokens in the same document types fired comparably in L63-N11058-001"
   evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-  verification: requested
+  verification: refuted
 negative:
   status: unclear
   cue_type: mixed
@@ -33,8 +37,9 @@ negative:
   verification: untested
 relation: unrelated
 relation_note: >-
-  The positive side tracks boilerplate digits and punctuation while the thin negative side points at
-  non-Latin script, which look like different jobs rather than two versions of one cue.
+  The positive side (as far as it survives the refuted test) tracks boilerplate-register activity
+  while the thin negative side points at non-Latin script, which look like different jobs rather
+  than two versions of one cue.
 by:
   github: alexcasper
   method: agent
