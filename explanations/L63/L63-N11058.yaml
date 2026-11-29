@@ -1,0 +1,46 @@
+neuron: L63-N11058
+data: pilot/fineweb-1m
+label: "elevated in patent/caselaw boilerplate contexts; token-type selectivity refuted"
+positive:
+  status: unclear
+  confidence: weak
+  cue_type: mixed
+  explanation: >-
+    The atlas exemplars show digit tokens ('268' 9920, '374' 8448, '004' 7680, '536' 7584, '230'
+    7552, '972') and formatting punctuation (list commas up to 9536, a header colon 7200, a hyphen
+    9152) concentrated in reference/legal/boilerplate web documents (patents, caselaw,
+    terms-of-service, privacy policies), and the dense capybara-v1 probe showed punctuation peaks
+    (596 at the colon of "Description:"). The pre-registered clean-prompt activation test
+    L63-N11058-001 (results/L63-N11058-001.yaml, Station-House PR #253) REFUTED the claimed
+    digit/punctuation selectivity: 0/12 should-fire prompts reached the runner-set 637.8 threshold,
+    AUROC 0.64, and the should-not-fire prose tokens drawn from the same document types fired at
+    comparable magnitude (101-204) to the should-fire number/boilerplate tokens (100-412). What
+    survives is only that activation is elevated in this document register; the token-type story
+    does not separate groups on clean text, so the + side is downgraded to unclear. The
+    format-markup sensitivity suggested by the capybara colon peaks remains possible but
+    unconfirmed.
+  fires_on: "patent/caselaw/terms-of-service boilerplate contexts (atlas exemplar ranks 0-11); magnitude is not prompt- or token-selective on clean text"
+  not_on: "no reliable not_on: should-not-fire prose tokens in the same document types fired comparably in L63-N11058-001"
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  verification: refuted
+negative:
+  status: unclear
+  cue_type: mixed
+  explanation: >-
+    Barely fires negative on this corpus: only three exemplar rows. The two strongest are
+    Korean-script tokens (-466, -458), and the dense capybara-v1 probe shows negative excursions on
+    Japanese prompts (down to -180), which hints at suppression of non-Latin-script text, but three
+    rows are too thin to state a pattern confidently.
+  fires_on: "non-Latin (Korean) script tokens in the pilot; multilingual prompts in the capybara-v1 probe"
+  not_on: "untested"
+  evidence: [0, 1, 2]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side (as far as it survives the refuted test) tracks boilerplate-register activity
+  while the thin negative side points at non-Latin script, which look like different jobs rather
+  than two versions of one cue.
+by:
+  github: alexcasper
+  method: agent
+  model: "glm-5.3-flash (zai)"
