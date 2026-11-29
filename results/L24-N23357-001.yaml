@@ -1,0 +1,99 @@
+request: L24-N23357-001
+type: contrast
+outcome: refuted
+reason: null
+summary:
+  threshold: 0.9057977795600891
+  pairs_in_predicted_direction: 0.8461538461538461
+  mean_diff: 0.4337354806753305
+  mean_diff_needed: 0.45289888978004456
+per_prompt:
+- high: A tall[[ will]]ow leaned over the pond.
+  low: A tall man[[ will]] lean over the pond.
+  act_high: -0.48828125
+  act_low: -0.49609375
+  diff: -0.0078125
+- high: They paddled their[[ can]]oes across the lake.
+  low: They said they[[ can]] paddle across the lake.
+  act_high: -0.6640625
+  act_low: 0.000682830810546875
+  diff: 0.6647453308105469
+- high: The picnic was ruined by a swarm of[[ was]]ps.
+  low: The picnic was ruined, and the swarm[[ was]] to blame.
+  act_high: -0.6328125
+  act_low: 0.0240478515625
+  diff: 0.6568603515625
+- high: Spread a little[[ may]]onnaise on the bread.
+  low: If you like, you[[ may]] spread a little on the bread.
+  act_high: -0.62109375
+  act_low: -0.0230712890625
+  diff: 0.5980224609375
+- high: The swamp is home to dozens of[[ all]]igators.
+  low: The swamp is home to[[ all]] kinds of animals.
+  act_high: -0.67578125
+  act_low: -0.103515625
+  diff: 0.572265625
+- high: In the canopy we spotted a[[ how]]ler monkey.
+  low: In the canopy we spotted[[ how]] the monkey moved.
+  act_high: -0.6171875
+  act_low: -0.28125
+  diff: 0.3359375
+- high: Seal the gaps around the glass with[[ put]]ty.
+  low: Seal the gaps, then[[ put]] the glass back.
+  act_high: -0.47265625
+  act_low: -0.068359375
+  diff: 0.404296875
+- high: Cheese is made from the milk protein[[ case]]in.
+  low: Cheese is made from milk, in[[ case]] you wondered.
+  act_high: -0.87890625
+  act_low: -0.109375
+  diff: 0.76953125
+- high: We booked two romantic weekend[[ get]]aways.
+  low: We booked two weekends to[[ get]] away.
+  act_high: -0.54296875
+  act_low: 0.00823974609375
+  diff: 0.55120849609375
+- high: The cottage had a[[ that]]ched roof and a red door.
+  low: Purple seven ladder quietly ran[[ that]] window spoon green.
+  act_high: -0.63671875
+  act_low: 0.032470703125
+  diff: 0.669189453125
+- high: We bought sausages from the local[[ but]]chers.
+  low: Seven ladder purple window green[[ but]] loudly spoon chair.
+  act_high: -0.73046875
+  act_low: -0.0771484375
+  diff: 0.6533203125
+- high: The wax gave the table a glossy[[ she]]en.
+  low: Window purple seven spoon ladder[[ she]] green loudly run.
+  act_high: -0.337890625
+  act_low: -0.62109375
+  diff: -0.283203125
+- high: Follow us at @river[[stone]]cafe for opening hours.
+  low: 'Follow us at @river #[[stone]] for opening hours.'
+  act_high: 0.05419921875
+  act_low: 0.1083984375
+  diff: 0.05419921875
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: 2d5c10a3d298cfc9231ff6804bae74315af3b991
+request_commit: fcee2aa856a3b5c8d900bcbad7101cf406d55446
+gpu: NVIDIA H200
+date: '2026-11-23'
+seconds: 2.2
+atlas_stats:
+  n: 9995501.0
+  mean: -0.03796206787228584
+  std: 0.18553365767002106
+  frac_pos: 0.4280254542827606
+  max: 3.515625
+  min: -5.28125
+  scale_abs_p999: 1.1547819375991821
+  pos_q5: 0.0355452224612236
+  pos_q9: 0.19456399977207184
+  pos_q99: 0.5573060512542725
+  pos_q999: 1.0649856328964233
+  pos_q9999: 1.5963385105133057
+  neg_q5: 0.05327979102730751
+  neg_q9: 0.342891126871109
+  neg_q99: 0.9057977795600891
+  neg_q999: 1.1547819375991821
+  neg_q9999: 1.3577271699905396
