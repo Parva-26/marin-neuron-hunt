@@ -20,8 +20,9 @@ for the request types, and [CONTRIBUTING.md](CONTRIBUTING.md) for how to design 
   `stationhouse design finalize`. The contributor answers the rounds, not you. Run
   `stationhouse hooks install` once per clone so the push is checked too
   (see CONTRIBUTING.md, "Before you open the PR").
-- The PR must also name a Station House task the contributor owns (`task #N`; they claim it first),
-  or it can't auto-run.
+- The PR description must also say which Station House task it's for: a line `Task:` with the task's name
+  or number from the project's Tasks tab, or `Task: new` and what it is when it fits none. Without it the
+  PR earns no credit and can't auto-run. Ask the contributor which task it is; don't guess.
 - Never put format examples under `explanations/`. Only real explanations go there, and examples go
   in `examples/`. Blank templates to copy are in `templates/`.
 
