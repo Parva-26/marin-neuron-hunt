@@ -1,0 +1,196 @@
+request: L53-N6683-001
+type: activation-test
+outcome: confirmed
+reason: null
+summary:
+  threshold: 18.0
+  should_fire_above: 1.0
+  should_not_fire_below: 1.0
+  auroc: 1.0
+  should_fire_mean: 49.86875
+  should_not_fire_mean: 1.61982421875
+per_prompt:
+- group: should_fire
+  prompt: Look at those dark clouds; I think it's[[ going]] to rain this afternoon.
+  token: Ġgoing
+  act: 88.0
+- group: should_fire
+  prompt: If prices keep rising like this, people are[[ going]] to stop eating out.
+  token: Ġgoing
+  act: 83.5
+- group: should_fire
+  prompt: Don't worry about the exam, you're[[ going]] to do just fine.
+  token: Ġgoing
+  act: 80.5
+- group: should_fire
+  prompt: The new stadium is[[ going]] to cost far more than the city planned.
+  token: Ġgoing
+  act: 57.5
+- group: should_fire
+  prompt: I'm[[ going]] to tell you a story about my grandmother.
+  token: Ġgoing
+  act: 34.25
+- group: should_fire
+  prompt: Nobody believes the bridge is[[ going]] to open on time.
+  token: Ġgoing
+  act: 56.25
+- group: should_fire
+  prompt: We're[[ going]] to need a bigger table for the holidays.
+  token: Ġgoing
+  act: 32.25
+- group: should_fire
+  prompt: This winter is[[ going]] to be colder than the last one.
+  token: Ġgoing
+  act: 50.25
+- group: should_fire
+  prompt: Honestly, the team isn't[[ going]] to win many games this season.
+  token: Ġgoing
+  act: 46.0
+- group: should_fire
+  prompt: Once the kids see the puppy, they're[[ going]] to love it.
+  token: Ġgoing
+  act: 80.0
+- group: should_fire
+  prompt: My manager said the report was[[ going]] to be late again.
+  token: Ġgoing
+  act: 41.25
+- group: should_fire
+  prompt: Are you[[ going]] to finish that sandwich?
+  token: Ġgoing
+  act: 22.625
+- group: should_fire
+  prompt: The doctor warned that recovery was[[ going]] to take months.
+  token: Ġgoing
+  act: 84.0
+- group: should_fire
+  prompt: If you skip breakfast, you are[[ going]] to feel tired by noon.
+  token: Ġgoing
+  act: 42.5
+- group: should_fire
+  prompt: Experts say the market is[[ going]] to recover slowly.
+  token: Ġgoing
+  act: 32.75
+- group: should_fire
+  prompt: I knew the meeting was[[ going]] to run long.
+  token: Ġgoing
+  act: 45.5
+- group: should_fire
+  prompt: The roof is[[ going]] to need repairs before spring.
+  token: Ġgoing
+  act: 21.5
+- group: should_fire
+  prompt: They're not[[ going]] to like this news.
+  token: Ġgoing
+  act: 43.75
+- group: should_fire
+  prompt: It looks like the train is[[ going]] to be delayed.
+  token: Ġgoing
+  act: 33.25
+- group: should_fire
+  prompt: She is[[ going]] to start her new job on Monday.
+  token: Ġgoing
+  act: 21.75
+- group: should_not_fire
+  prompt: The hike was hard, but we had to keep[[ going]] until we reached the hut.
+  token: Ġgoing
+  act: 0.158203125
+- group: should_not_fire
+  prompt: You can save money by[[ going]] through your bank statements every month.
+  token: Ġgoing
+  act: 1.1640625
+- group: should_not_fire
+  prompt: Check the weather before[[ going]] out on the boat.
+  token: Ġgoing
+  act: 0.6328125
+- group: should_not_fire
+  prompt: He listened to podcasts while[[ going]] through his old emails.
+  token: Ġgoing
+  act: 5.09375
+- group: should_not_fire
+  prompt: She left the party without[[ going]] back for her coat.
+  token: Ġgoing
+  act: 1.234375
+- group: should_not_fire
+  prompt: The thought of[[ going]] home made him smile.
+  token: Ġgoing
+  act: 0.828125
+- group: should_not_fire
+  prompt: When the[[ going]] gets tough, the tough get going.
+  token: Ġgoing
+  act: -0.74609375
+- group: should_not_fire
+  prompt: The car kept[[ going]] after the light turned red.
+  token: Ġgoing
+  act: 1.7421875
+- group: should_not_fire
+  prompt: After[[ going]] over the numbers twice, the accountant found the mistake.
+  token: Ġgoing
+  act: 1.5625
+- group: should_not_fire
+  prompt: There is no point in[[ going]] there on a Sunday.
+  token: Ġgoing
+  act: 1.4765625
+- group: should_not_fire
+  prompt: The children enjoy[[ going]] to the park after school.
+  token: Ġgoing
+  act: 1.484375
+- group: should_not_fire
+  prompt: Thanks for[[ going]] with me to the appointment.
+  token: Ġgoing
+  act: 1.375
+- group: should_not_fire
+  prompt: Instead of[[ going]] by train, we drove.
+  token: Ġgoing
+  act: 3.484375
+- group: should_not_fire
+  prompt: Avoid[[ going]] outside during the hottest hours.
+  token: Ġgoing
+  act: 1.3359375
+- group: should_not_fire
+  prompt: The idea of[[ going]] abroad alone scared her.
+  token: Ġgoing
+  act: 0.9140625
+- group: should_not_fire
+  prompt: Keep[[ going]] straight past the church.
+  token: Ġgoing
+  act: 4.1875
+- group: should_not_fire
+  prompt: He apologized for[[ going]] over the time limit.
+  token: Ġgoing
+  act: 2.671875
+- group: should_not_fire
+  prompt: We talked about[[ going]] camping next summer.
+  token: Ġgoing
+  act: 2.953125
+- group: should_not_fire
+  prompt: Prices are steady at the[[ going]] rate for used cars.
+  token: Ġgoing
+  act: -1.078125
+- group: should_not_fire
+  prompt: She hurt her knee from[[ going]] up and down the stairs.
+  token: Ġgoing
+  act: 1.921875
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: 2d5c10a3d298cfc9231ff6804bae74315af3b991
+request_commit: 1296d689d2aaf9b3231c57d61d2a00f365c7a891
+gpu: NVIDIA H200
+date: '2026-11-23'
+seconds: 0.3
+atlas_stats:
+  n: 9995501.0
+  mean: 0.09629682451486588
+  std: 1.2364109754562378
+  frac_pos: 0.6078873872756958
+  max: 148.0
+  min: -87.0
+  scale_abs_p999: 15.39926528930664
+  pos_q5: 0.16548171639442444
+  pos_q9: 0.4740031659603119
+  pos_q99: 2.8133175373077393
+  pos_q999: 18.10558319091797
+  pos_q9999: 66.11690521240234
+  neg_q5: 0.11970850080251694
+  neg_q9: 0.4740031659603119
+  neg_q99: 2.035137414932251
+  neg_q999: 8.058422088623047
+  neg_q9999: 23.082414627075195
