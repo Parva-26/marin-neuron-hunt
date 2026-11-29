@@ -1,0 +1,375 @@
+{
+  "source_git_blobs": {
+    "request": "77bec89ffe85585c3fcd0d5cfabe512dac26c0d0",
+    "ablation": "7cc9c345ffbf0573fa1dabb9c09ef9fa5f84bc70",
+    "contrast": "e8f95dd116d3b60ea1909024fb633c1d621101bf"
+  },
+  "request": "L40-N10819-003",
+  "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+  "runner_commit": "d7ac6bb80d58135e3584592daedef0d3a387d085",
+  "request_commit": "67094e57fb9f3eedf35bb5b8caf68e3a7fe13416",
+  "official_verdict": "confirmed",
+  "n_prompts": 24,
+  "predicted_effect": -0.05,
+  "minimum_magnitude": 0.025,
+  "beats_baseline": true,
+  "meets_minimum_magnitude": true,
+  "mean_change": -0.0674549788237,
+  "negative_changes": 22,
+  "zero_changes": 0,
+  "positive_changes": 2,
+  "pos_q99": 0.90579777956,
+  "above_q99": {
+    "n": 21,
+    "mean_change": -0.0757366645904
+  },
+  "at_or_below_q99": {
+    "n": 3,
+    "mean_change": -0.00948317845662
+  },
+  "activation_by_construction": [
+    {
+      "name": "learned",
+      "above_q99": 4,
+      "at_or_below_q99": 0
+    },
+    {
+      "name": "advice received",
+      "above_q99": 1,
+      "at_or_below_q99": 3
+    },
+    {
+      "name": "ideas borrowed",
+      "above_q99": 4,
+      "at_or_below_q99": 0
+    },
+    {
+      "name": "inspiration",
+      "above_q99": 4,
+      "at_or_below_q99": 0
+    },
+    {
+      "name": "tips picked up",
+      "above_q99": 4,
+      "at_or_below_q99": 0
+    },
+    {
+      "name": "feedback received",
+      "above_q99": 4,
+      "at_or_below_q99": 0
+    }
+  ],
+  "clean_probability": {
+    "min": 0.00394317334401,
+    "max": 0.583527368843,
+    "above_0_9": 0,
+    "above_0_9_subset": {
+      "n": 0,
+      "mean_change": null
+    },
+    "at_or_below_0_9_subset": {
+      "n": 24,
+      "mean_change": -0.0674549788237
+    }
+  },
+  "constructions": [
+    {
+      "name": "learned",
+      "n": 4,
+      "mean_change": -0.0843384861946,
+      "leave_out_mean": -0.0640782773495
+    },
+    {
+      "name": "advice received",
+      "n": 4,
+      "mean_change": -0.0161873102188,
+      "leave_out_mean": -0.0777085125446
+    },
+    {
+      "name": "ideas borrowed",
+      "n": 4,
+      "mean_change": -0.124400153756,
+      "leave_out_mean": -0.0560659438372
+    },
+    {
+      "name": "inspiration",
+      "n": 4,
+      "mean_change": -0.0482210069895,
+      "leave_out_mean": -0.0713017731905
+    },
+    {
+      "name": "tips picked up",
+      "n": 4,
+      "mean_change": -0.0723358988762,
+      "leave_out_mean": -0.0664787948132
+    },
+    {
+      "name": "feedback received",
+      "n": 4,
+      "mean_change": -0.0592470169067,
+      "leave_out_mean": -0.069096571207
+    }
+  ],
+  "bootstrap": {
+    "seed": 10819,
+    "rng": "NumPy PCG64",
+    "resamples": 10000,
+    "percentile_method": "linear",
+    "interval_95": [
+      -0.0808029667785,
+      -0.0524142151698
+    ]
+  },
+  "baseline": {
+    "n": 100,
+    "mean": 0.00300380629798,
+    "min": -0.00166331976652,
+    "max": 0.00721923013528,
+    "p95_predicted_direction": 5.29744972785e-05,
+    "p95_opposite_direction": 0.00603858940303,
+    "more_negative_than_target": 0,
+    "equal_to_target": 0
+  },
+  "per_prompt": [
+    {
+      "index": 1,
+      "construction": "learned",
+      "clean_activation": 17.0,
+      "clean_logprob": -1.43925333023,
+      "clean_probability": 0.237104731539,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0793442726135
+    },
+    {
+      "index": 2,
+      "construction": "learned",
+      "clean_activation": 38.25,
+      "clean_logprob": -0.564913213253,
+      "clean_probability": 0.568409475026,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.115022182465
+    },
+    {
+      "index": 3,
+      "construction": "learned",
+      "clean_activation": 37.75,
+      "clean_logprob": -0.872967839241,
+      "clean_probability": 0.417710011653,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0864090919495
+    },
+    {
+      "index": 4,
+      "construction": "learned",
+      "clean_activation": 8.0,
+      "clean_logprob": -2.61831855774,
+      "clean_probability": 0.0729253796113,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0565783977509
+    },
+    {
+      "index": 5,
+      "construction": "advice received",
+      "clean_activation": 0.283203125,
+      "clean_logprob": -5.3270740509,
+      "clean_probability": 0.00485826427024,
+      "above_q99": false,
+      "clean_probability_above_0_9": false,
+      "change": 0.00599670410156
+    },
+    {
+      "index": 6,
+      "construction": "advice received",
+      "clean_activation": 0.85546875,
+      "clean_logprob": -5.53576946259,
+      "clean_probability": 0.00394317334401,
+      "above_q99": false,
+      "clean_probability_above_0_9": false,
+      "change": -0.0241928100586
+    },
+    {
+      "index": 7,
+      "construction": "advice received",
+      "clean_activation": 2.90625,
+      "clean_logprob": -4.94503688812,
+      "clean_probability": 0.00711865206551,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0362997055054
+    },
+    {
+      "index": 8,
+      "construction": "advice received",
+      "clean_activation": 0.3984375,
+      "clean_logprob": -4.82595396042,
+      "clean_probability": 0.00801890050679,
+      "above_q99": false,
+      "clean_probability_above_0_9": false,
+      "change": -0.0102534294128
+    },
+    {
+      "index": 9,
+      "construction": "ideas borrowed",
+      "clean_activation": 36.5,
+      "clean_logprob": -0.734532594681,
+      "clean_probability": 0.479729634763,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.12863022089
+    },
+    {
+      "index": 10,
+      "construction": "ideas borrowed",
+      "clean_activation": 13.125,
+      "clean_logprob": -2.62607049942,
+      "clean_probability": 0.0723622518084,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.157054185867
+    },
+    {
+      "index": 11,
+      "construction": "ideas borrowed",
+      "clean_activation": 26.375,
+      "clean_logprob": -0.943173468113,
+      "clean_probability": 0.389390155287,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0316144824028
+    },
+    {
+      "index": 12,
+      "construction": "ideas borrowed",
+      "clean_activation": 60.5,
+      "clean_logprob": -0.53866392374,
+      "clean_probability": 0.583527368843,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.180301725864
+    },
+    {
+      "index": 13,
+      "construction": "inspiration",
+      "clean_activation": 18.875,
+      "clean_logprob": -2.20239257812,
+      "clean_probability": 0.110538370039,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0345501899719
+    },
+    {
+      "index": 14,
+      "construction": "inspiration",
+      "clean_activation": 39.5,
+      "clean_logprob": -0.759550154209,
+      "clean_probability": 0.46787685211,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0736098885536
+    },
+    {
+      "index": 15,
+      "construction": "inspiration",
+      "clean_activation": 3.859375,
+      "clean_logprob": -4.59355115891,
+      "clean_probability": 0.0101168679017,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0622639656067
+    },
+    {
+      "index": 16,
+      "construction": "inspiration",
+      "clean_activation": 8.25,
+      "clean_logprob": -2.96373653412,
+      "clean_probability": 0.0516256553103,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0224599838257
+    },
+    {
+      "index": 17,
+      "construction": "tips picked up",
+      "clean_activation": 7.09375,
+      "clean_logprob": -2.56376600266,
+      "clean_probability": 0.0770141580959,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0842986106873
+    },
+    {
+      "index": 18,
+      "construction": "tips picked up",
+      "clean_activation": 11.9375,
+      "clean_logprob": -2.10595321655,
+      "clean_probability": 0.121729584294,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.110555410385
+    },
+    {
+      "index": 19,
+      "construction": "tips picked up",
+      "clean_activation": 5.15625,
+      "clean_logprob": -3.30963802338,
+      "clean_probability": 0.0365293941476,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0331969261169
+    },
+    {
+      "index": 20,
+      "construction": "tips picked up",
+      "clean_activation": 12.8125,
+      "clean_logprob": -2.68013238907,
+      "clean_probability": 0.068554077743,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0612926483154
+    },
+    {
+      "index": 21,
+      "construction": "feedback received",
+      "clean_activation": 1.015625,
+      "clean_logprob": -5.04432868958,
+      "clean_probability": 0.00644578603512,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0638656616211
+    },
+    {
+      "index": 22,
+      "construction": "feedback received",
+      "clean_activation": 5.0,
+      "clean_logprob": -4.28020906448,
+      "clean_probability": 0.01383976838,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": 0.0212006568909
+    },
+    {
+      "index": 23,
+      "construction": "feedback received",
+      "clean_activation": 9.75,
+      "clean_logprob": -2.68176937103,
+      "clean_probability": 0.0684419477566,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0946235656738
+    },
+    {
+      "index": 24,
+      "construction": "feedback received",
+      "clean_activation": 13.125,
+      "clean_logprob": -2.09986233711,
+      "clean_probability": 0.122473287119,
+      "above_q99": true,
+      "clean_probability_above_0_9": false,
+      "change": -0.0996994972229
+    }
+  ]
+}
