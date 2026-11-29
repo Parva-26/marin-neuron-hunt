@@ -15,13 +15,16 @@ Cover both sides, and say plainly when a side is unclear. With several neurons, 
 - [ ] A confirmation-experiment request: `requests/<neuron>-<nnn>.yaml` (type: activation-test / steering / ablation / contrast / custom)
 - [ ] An alternative to an existing explanation, plus the request that would tell them apart
 
-## Station House credit
+## Station House
 
-<!-- Start your own copy of a task at https://stationhouse.ai/marin-neuron-atlas/tasks, then replace N below with
-your copy's number. Credit goes to the GitHub account verified on your Stationhouse profile. The old task ids
-(marin-explain-neuron, marin-request-experiment) no longer credit anyone. -->
+<!-- Which task is this for? After "Task:" below, write the task's name or its number from the Tasks tab,
+https://stationhouse.ai/marin-neuron-atlas/tasks (its link works too). That is all it takes to be credited:
+the PR is listed on the task under your name, and the task is on your Station House list. Credit goes to the
+GitHub account verified on your Station House profile, and you need to have joined the project.
+If this is new work that fits none of the tasks there, write "new" and say in a few words what it is:
+a lead will make a task for it, or point you to one. -->
 
-task #N
+Task:
 
 <!-- Required for a request PR (CI's `design` check fails without it); delete for an explanation-only PR.
 Run the design through the Experimentation Wizard (Claude Code: the stationhouse plugin; otherwise
@@ -70,5 +73,6 @@ requests/<request id>/DESIGN.md instead and link it here. -->
 - [ ] `python scripts/validate.py` passes
 - [ ] I wrote the request's prompts and prediction before seeing any result for them
 - [ ] The `## Design` section is filled in (the `design` check passes)
-- [ ] The design went through the Experimentation Wizard and its `Design-Session:` line is in the credit section
+- [ ] The `Task:` line says which Station House task this is for (or `new`, and what it is)
+- [ ] The design went through the Experimentation Wizard and its `Design-Session:` line is in the Station House section
 - [ ] Each marked `[[target]]` is a single token for the Marin tokenizer
