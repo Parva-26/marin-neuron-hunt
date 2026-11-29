@@ -44,9 +44,9 @@ The 100 same-layer singleton control ablations had a mean change of +0.003004 na
 
 ## Interpretation
 
-The intervention supports a causal contribution of L40-N10819 to predicting ` each` at the marked position in these prompts. All six construction means are negative, although the effect size varies with wording. This experiment does not establish specificity to reciprocal language, the effect of ablating the neuron throughout a sequence, or the extent to which other neurons could compensate for its removal.
+The intervention supports a causal contribution of L40-N10819 to predicting ` each` immediately after ` from` in these prompts. All six construction means are negative, although the effect size varies with wording. This experiment does not establish specificity to reciprocal language, the effect of ablating the neuron throughout a sequence, or the extent to which other neurons could compensate for its removal.
 
-There is no noninteractive ablation arm or validated sensitivity-positive control. The saved results also do not establish whether the planned instrumented intervention check on prompts 1, 13 and 24 was performed. The minimum effect magnitude was based on a subjective forecast rather than calibrated ablation data.
+The experiment includes neither a noninteractive ablation condition nor a validated positive control for sensitivity. The saved results also do not establish whether the planned instrumented intervention check on prompts 1, 13 and 24 was performed. The minimum effect magnitude was based on a subjective forecast rather than calibrated ablation data.
 
 ## Reproduction
 
