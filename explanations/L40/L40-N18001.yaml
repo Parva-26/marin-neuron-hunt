@@ -1,0 +1,44 @@
+neuron: L40-N18001
+data: pilot/fineweb-10m-sparse
+label: "Context-dependent responses on 'in'"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: lexical
+  explanation: >-
+    All 32 top positive exemplars fire on the token " in", with activations from
+    +9.8125 to +13.75 across 30 documents. The contexts include time
+    ("performed in a month"), place ("in a laboratory environment"), and domain
+    ("expertise in your area"), alongside fixed phrases such as "in relation to".
+  fires_on: >-
+    The token " in" in a range of contextual phrases, including time, place, and
+    domain.
+  not_on: >-
+    Non-firing contexts are untested. None of the 32 top positive exemplars
+    continues as "in terms of" or "in the way of".
+  evidence: [8800594, 7718337, 1053181, 7352335, 2492615, 9170917, 6201441]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: phrase-idiom
+  explanation: >-
+    All 32 top negative exemplars fire on the token " in", with activations from
+    -91.0 to -48.5 across 30 documents. Of these, 18 occur in "in terms of" and
+    seven in "in the way of", often introducing a dimension of comparison or a
+    category of available things.
+  fires_on: >-
+    The token " in" in contexts that often continue with "terms of" or "the way
+    of", for example after "largest city in Bihar" or "it offers little".
+  not_on: >-
+    Non-firing contexts are untested. Seven top negative exemplars occur in
+    other contexts, including "in order to" and "in my research".
+  evidence: [1833970, 4380229, 7837976, 5957249, 5085790, 7449262, 1506928, 1506078, 2988728]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both poles fire on the same token, with different phrase contexts among the
+  strongest exemplars. The continuations describe the observed contexts and
+  occur after the firing position.
+by:
+  - {github: DragonNebula2004, method: agent, model: "Codex (GPT-6)"}
