@@ -1,0 +1,90 @@
+type: custom
+neurons:
+- L40-N10819
+title: Magnitude-based MLP activation sparsification in Marin 32B
+procedure: 'Test the activation-strength sparsification finding of Tigges et al. (2026),
+
+  https://www.goodfire.com/research/neurons-as-an-interpretable-basis, on dense Marin 32B.
+
+  Use the pinned eight-document pilot and 256-document evaluation manifest specified in DESIGN.md.
+
+  Use 32 additional calibration documents, disjoint from both fixed splits, to rank each layer by mean
+  absolute activation under intact inference. Freeze the rankings for static retention at 4992 and 2160
+  coordinates.
+
+  At every token and all 64 MLP layers, retain the largest absolute activations at the down-projection
+  input,
+
+  or uniformly random coordinates at the same counts (13824, 6912, 4992, 3456, 2160, 1382; random seeds
+  48, 49, 50).
+
+  Preserve signs and values without rescaling. Include intact and full-retention controls.
+
+  Measure teacher-forced next-token loss, forward KL and top-1 agreement. Bootstrap paired documents
+
+  10000 times with seed 48. The intervention spans all MLP coordinates; L40-N10819 is the request reference.
+
+  Split calibration into two fixed 16-document halves; report per-layer top-4992 overlap and require at
+  least 3994 shared coordinates in every layer to interpret static comparisons. Report top-2160 overlap
+  descriptively.
+
+  Calculate primary loss contrasts also after excluding the first 16 and 32 prediction targets, without
+  changing interventions.
+
+  Require exact full-retention logit agreement; repeat both intact and full-retention forwards once on
+  any affected pilot document if a discrepancy occurs, and fail the pilot if exact agreement and repeatability
+  cannot be established.
+
+  The post-training sensitivity sample is excluded because no provenance-verified manifest was pinned.
+
+
+  Verify each sparse pilot intervention at every down projection and position: exactly k distinct selected
+  indices matching the specified selection rule, zero unselected values, unchanged signed selected values
+  and complete layer coverage. Originally zero selected values remain zero. Fail the pilot on any violation;
+  retain coverage and count checks in evaluation.
+
+
+  Use unscaled random retention as a basic benchmark; the contrast does not isolate coordinate selection
+  from retained activation norm. The static control assesses token-dependent selection. Require the existing
+  random_1382_48 positive control to exceed 1.05 times intact mean pilot loss; predicted relative increase
+  200% (subjective). Stop before evaluation if it fails, without tuning the criterion. Accumulate BOS
+  sums separately for per-layer top-4992 ranking-change and BOS-majority diagnostics.
+
+  Estimate normalized paired pilot standard deviation at the fixed 4% prediction using sample standard
+  deviation and mean pilot intact loss. Stop before evaluation if it exceeds 6.4 percentage points or
+  is invalid; report no primary verdict. A genuine precision failure requires new preregistration for
+  a larger sample. If correcting a bug, publish failed pilot records and code revision and rerun the same
+  fixed protocol under approved compute; require all gates to pass. Restrict inference to the filtered
+  atlas corpus.'
+prediction: At 4992 retained coordinates per layer and token, relative mean loss increases by at most
+  5% and the matched random-minus-magnitude mean loss difference exceeds 5% of intact mean loss. The subjective
+  primary loss prediction is 4% (80% prediction interval 1% to 12%); the secondary prediction at 2160
+  is 10% (3% to 25%).
+pass_rule: The upper one-sided 95% bound on relative loss increase is at most 5% and the lower one-sided
+  95% bound on random-minus-magnitude mean loss normalized by intact mean loss exceeds 5 percentage points,
+  conditional on the three fixed random seeds.
+refuted_if: The lower one-sided 95% bound on relative loss exceeds 5%, or the upper one-sided 95% bound
+  on the normalized random-minus-magnitude loss difference is at most 5 percentage points; otherwise inconclusive.
+  No verdict if a required pilot check fails or execution is incomplete.
+compute: 32 intact calibration, 224 pilot and 7168 main evaluation passage forwards of 257 tokens; up
+  to 16 diagnostic repeat forwards. Proposed cap of two H200 GPU-hours including setup and model loading,
+  subject to maintainer approval. Require a successful pilot and runtime extrapolation with 25% reserve
+  before evaluation; prioritize the primary evaluation.
+outputs: Per-document loss, KL and top-1 agreement for all 28 conditions; evaluation and calibration manifest
+  hashes, static-ranking hash, model revision, environment, timing and peak memory; bootstrap bounds,
+  primary verdict, and secondary static comparisons with a comparability margin of 1% of intact mean loss.
+  Report calibration-half overlap per layer, early-target exclusion contrasts and paired bounds, prospective
+  precision assumptions, numerical diagnostic repeats if needed, and the reason for omitting the post-training
+  sensitivity sample. Static interpretation is inconclusive if any layer fails the 80% overlap criterion.
+  Report the normalized random-minus-magnitude gap, sparse-intervention integrity diagnostics, the 2160-coordinate
+  prediction interval assessment and confidence bounds, and the prespecified follow-up decision for each
+  outcome. Report the primary prediction assessment, positive-control loss increase and pilot gate, and
+  separate follow-up decisions for the primary and secondary budgets. Report pilot precision gate, BOS
+  exclusion and BOS-majority fractions per layer, primary per-document paired losses, leave-one-out point
+  estimates, and estimates excluding the 12 lowest intact-loss documents (ties by document ID). Report
+  the 95% descriptive top-1 agreement threshold at 4992 separately from the primary verdict, forward KL
+  and document-level uncertainty, code provenance and failed-pilot records if applicable.
+by:
+  github: chaewon-research
+  method: agent
+  model: GPT-6.2
