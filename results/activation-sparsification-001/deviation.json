@@ -1,0 +1,5 @@
+{
+  "weights": "/vol/models/marin-32b-bf16",
+  "note": "bf16 copy of marin-community/marin-32b-base@f19b346 on the Modal volume (identical weight map, cast fp32->bf16); the runner casts to bf16 anyway",
+  "error": null
+}
