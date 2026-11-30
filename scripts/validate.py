@@ -20,7 +20,7 @@ CUSTOM_ID = re.compile(r"^[a-z][a-z0-9]*(?:-[a-z0-9]+)*-\d{3}$")
 
 
 def load_schemas():
-    schemas = {name: json.loads((ROOT / "schema" / f"{name}.schema.json").read_text())
+    schemas = {name: json.loads((ROOT / "schema" / f"{name}.schema.json").read_text(encoding="utf-8"))
                for name in ("explanation", "request", "result")}
     registry = Registry().with_resources(
         (f"{name}.schema.json", Resource.from_contents(schema)) for name, schema in schemas.items()
@@ -30,7 +30,7 @@ def load_schemas():
 
 def load_yaml(path, errors):
     try:
-        data = yaml.safe_load(path.read_text())
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as err:
         errors.append(f"{path}: not valid YAML ({err})")
         return None
