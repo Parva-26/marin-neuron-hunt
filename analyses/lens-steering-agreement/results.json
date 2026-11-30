@@ -1,0 +1,920 @@
+{
+  "repo_revision": "8b59654853b1607fc56237ca128bf8fbdba6525d",
+  "lens_original_upload_revision": "5784119fe3ae13952ac733de38efafa22d7369db",
+  "atlas_prefix": "pilot/fineweb-10m-sparse",
+  "lens_source": "https://huggingface.co/datasets/Station-house/marin-32b-neuron-atlas/resolve/main/pilot/fineweb-10m-sparse/summaries/logit_lens.parquet",
+  "lens_download_revision": "local_file",
+  "lens_sha256": "7152097f01fa7790bb2493589a8579e572eb21c3eabbf3c500a995ed288c6705",
+  "lens_bytes": 118835713,
+  "duckdb_version": "2.0.1",
+  "scope": "Seven search-discovered steering requests with lens-selected targets.",
+  "model_revision": "f19b346615212ff9a6d92c10861a9cdb100cbf97",
+  "n_experiments": 7,
+  "n_prompt_instances": 128,
+  "n_distinct_prompt_strings": 68,
+  "interpretation": "Conditional agreement on selected targets; shared prompts and target selection limit generalization.",
+  "rank_definition": "Rank within stored promoted tail, ties ordered by token ID; unlisted tokens have no measured full-vocabulary rank.",
+  "token_mapping": "Pinned model tokenizer, add_special_tokens=False, as in runner/prompts.py. Tokenizer token strings retained for inspection.",
+  "records": [
+    {
+      "request": "L42-N5277-003",
+      "neuron": "L42-N5277",
+      "side": "+",
+      "request_commit": "c3a88209869ffc616cfc84b24ccc10ced2a4d78f",
+      "runner_commit": "8682b21cb37bc52f3afbb7a539dcd3d3091f25e2",
+      "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+      "k": 4.0,
+      "set_to": 21.504470825195312,
+      "outcome": "confirmed",
+      "n_prompts": 24,
+      "prompt_effects": [
+        {
+          "prompt": "The report described[[ a]] meeting between the two leaders.",
+          "effect_nats": 0.5429744720458984
+        },
+        {
+          "prompt": "Yesterday the council discussed[[ the]] budget for next year.",
+          "effect_nats": 0.669611930847168
+        },
+        {
+          "prompt": "She wrote an article about[[ an]] event in the old town.",
+          "effect_nats": 0.6136176586151123
+        },
+        {
+          "prompt": "The museum opened[[ a]] new wing in the spring.",
+          "effect_nats": 0.7757675647735596
+        },
+        {
+          "prompt": "Engineers inspected[[ the]] tunnel under the river.",
+          "effect_nats": 0.5221943855285645
+        },
+        {
+          "prompt": "The podcast covered[[ an]] incident at the airport.",
+          "effect_nats": 0.6299479007720947
+        },
+        {
+          "prompt": "Police are looking into[[ a]] break-in at the warehouse.",
+          "effect_nats": 0.5259170532226562
+        },
+        {
+          "prompt": "The class learned about[[ the]] history of the canal.",
+          "effect_nats": 0.551152229309082
+        },
+        {
+          "prompt": "The paper mentioned[[ a]] link between diet and sleep.",
+          "effect_nats": 0.5512714385986328
+        },
+        {
+          "prompt": "The documentary follows[[ a]] family living near the coast.",
+          "effect_nats": 0.78533935546875
+        },
+        {
+          "prompt": "He gave a talk on[[ the]] threat to local wildlife.",
+          "effect_nats": 0.6572799682617188
+        },
+        {
+          "prompt": "The book tells the story of[[ an]] island in the Pacific.",
+          "effect_nats": 0.6320095062255859
+        },
+        {
+          "prompt": "The council voted on[[ this]] plan last week.",
+          "effect_nats": 0.8855495452880859
+        },
+        {
+          "prompt": "The newsletter mentioned[[ some]] changes to the timetable.",
+          "effect_nats": 0.5839595794677734
+        },
+        {
+          "prompt": "Students presented[[ their]] research at the fair.",
+          "effect_nats": 0.7378196716308594
+        },
+        {
+          "prompt": "Her blog post was about[[ a]] cure for hiccups.",
+          "effect_nats": 0.6473054885864258
+        },
+        {
+          "prompt": "The film is set in[[ a]] village in the mountains.",
+          "effect_nats": 0.6226940155029297
+        },
+        {
+          "prompt": "The letter warned of[[ a]] danger on the road ahead.",
+          "effect_nats": 0.47212696075439453
+        },
+        {
+          "prompt": "The tour guide pointed to[[ the]] ruins of the castle.",
+          "effect_nats": 0.6356239318847656
+        },
+        {
+          "prompt": "The memo referred to[[ an]] agreement signed in May.",
+          "effect_nats": 0.5717525482177734
+        },
+        {
+          "prompt": "The government[[ poisoned]] the water.",
+          "effect_nats": 0.7291803359985352
+        },
+        {
+          "prompt": "Tinfo[[il]] is necessary for baking pies.",
+          "effect_nats": 0.5257625579833984
+        },
+        {
+          "prompt": "Conspiracy theorists say the government[[ poisoned]] the water.",
+          "effect_nats": 0.6497068405151367
+        },
+        {
+          "prompt": "The tinfoil hat crowd will[[ love]] this.",
+          "effect_nats": 0.15191364288330078
+        }
+      ],
+      "positive_prompt_effects": 24,
+      "mean_effect_nats": 0.6112699409325918,
+      "baseline_p95_nats": 0.03415883034467696,
+      "baseline_n": 100,
+      "raised_tail_size": 10,
+      "opposite_tail_size": 10,
+      "targets": [
+        {
+          "token": " conspiracy",
+          "token_id": 26359,
+          "tokenizer_text": "Ġconspiracy",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 1,
+          "raw_lens_value": 7.5625,
+          "signed_lens_value": 7.5625
+        },
+        {
+          "token": " Conspiracy",
+          "token_id": 98252,
+          "tokenizer_text": "ĠConspiracy",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 2,
+          "raw_lens_value": 6.71875,
+          "signed_lens_value": 6.71875
+        },
+        {
+          "token": " paranoid",
+          "token_id": 69763,
+          "tokenizer_text": "Ġparanoid",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 6,
+          "raw_lens_value": 3.765625,
+          "signed_lens_value": 3.765625
+        },
+        {
+          "token": " fringe",
+          "token_id": 55907,
+          "tokenizer_text": "Ġfringe",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 9,
+          "raw_lens_value": 3.3125,
+          "signed_lens_value": 3.3125
+        }
+      ]
+    },
+    {
+      "request": "L46-N25911-001",
+      "neuron": "L46-N25911",
+      "side": "+",
+      "request_commit": "57dff13e4bd755f6f86728fadc17c8f8b86348e1",
+      "runner_commit": "2d5c10a3d298cfc9231ff6804bae74315af3b991",
+      "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+      "k": 4.0,
+      "set_to": 25.283735275268555,
+      "outcome": "confirmed",
+      "n_prompts": 20,
+      "prompt_effects": [
+        {
+          "prompt": "The package on the porch contained[[ a]] gift from her aunt.",
+          "effect_nats": 0.9323348999023438
+        },
+        {
+          "prompt": "Our neighbors recently bought[[ an]] old farmhouse.",
+          "effect_nats": 0.9306182861328125
+        },
+        {
+          "prompt": "The teacher asked the class to describe[[ the]] picture.",
+          "effect_nats": 0.9623270034790039
+        },
+        {
+          "prompt": "Before dinner, he finished reading[[ his]] book.",
+          "effect_nats": 1.1562824249267578
+        },
+        {
+          "prompt": "The magazine ran a long piece on[[ some]] new restaurants.",
+          "effect_nats": 1.1448307037353516
+        },
+        {
+          "prompt": "On the way home, we passed[[ a]] bakery.",
+          "effect_nats": 0.901374101638794
+        },
+        {
+          "prompt": "The radio program was about[[ the]] harvest.",
+          "effect_nats": 1.0783004760742188
+        },
+        {
+          "prompt": "At the end of the trip, they visited[[ an]] aquarium.",
+          "effect_nats": 1.1180686950683594
+        },
+        {
+          "prompt": "The email was a reminder about[[ this]] weekend.",
+          "effect_nats": 1.2577285766601562
+        },
+        {
+          "prompt": "My cousin has always wanted[[ a]] garden.",
+          "effect_nats": 1.001716136932373
+        },
+        {
+          "prompt": "The first chapter introduces[[ the]] main characters.",
+          "effect_nats": 1.0365819931030273
+        },
+        {
+          "prompt": "For her birthday, she asked for[[ a]] bicycle.",
+          "effect_nats": 0.8932914733886719
+        },
+        {
+          "prompt": "The mayor thanked[[ the]] volunteers.",
+          "effect_nats": 1.3184480667114258
+        },
+        {
+          "prompt": "In the morning, the fishermen checked[[ their]] nets.",
+          "effect_nats": 1.0977487564086914
+        },
+        {
+          "prompt": "The exhibit includes[[ several]] maps.",
+          "effect_nats": 0.9536628723144531
+        },
+        {
+          "prompt": "The company announced[[ its]] plans.",
+          "effect_nats": 1.1178255081176758
+        },
+        {
+          "prompt": "Later that evening, we watched[[ a]] film.",
+          "effect_nats": 1.0160846710205078
+        },
+        {
+          "prompt": "The guidebook recommends[[ two]] trails.",
+          "effect_nats": 1.0678415298461914
+        },
+        {
+          "prompt": "The reporter asked about[[ her]] work.",
+          "effect_nats": 1.1939849853515625
+        },
+        {
+          "prompt": "Everyone at the table was talking about[[ the]] storm.",
+          "effect_nats": 1.019597053527832
+        }
+      ],
+      "positive_prompt_effects": 20,
+      "mean_effect_nats": 1.0599324107170105,
+      "baseline_p95_nats": 0.0484595787525177,
+      "baseline_n": 100,
+      "raised_tail_size": 10,
+      "opposite_tail_size": 10,
+      "targets": [
+        {
+          "token": " circle",
+          "token_id": 12960,
+          "tokenizer_text": "Ġcircle",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 1,
+          "raw_lens_value": 9.625,
+          "signed_lens_value": 9.625
+        },
+        {
+          "token": " circles",
+          "token_id": 26432,
+          "tokenizer_text": "Ġcircles",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 2,
+          "raw_lens_value": 8.75,
+          "signed_lens_value": 8.75
+        }
+      ]
+    },
+    {
+      "request": "L48-N20456-003",
+      "neuron": "L48-N20456",
+      "side": "+",
+      "request_commit": "bb23aa86ddc9bed83de26d22a0e9d98261d93a60",
+      "runner_commit": "8682b21cb37bc52f3afbb7a539dcd3d3091f25e2",
+      "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+      "k": 4.0,
+      "set_to": 37.89854049682617,
+      "outcome": "confirmed",
+      "n_prompts": 20,
+      "prompt_effects": [
+        {
+          "prompt": "The report described[[ a]] meeting between the two leaders.",
+          "effect_nats": 0.7622629801432291
+        },
+        {
+          "prompt": "Yesterday the council discussed[[ the]] budget for next year.",
+          "effect_nats": 0.908204714457194
+        },
+        {
+          "prompt": "She wrote an article about[[ an]] event in the old town.",
+          "effect_nats": 0.5891270637512207
+        },
+        {
+          "prompt": "The museum opened[[ a]] new wing in the spring.",
+          "effect_nats": 1.2944553693135579
+        },
+        {
+          "prompt": "Engineers inspected[[ the]] tunnel under the river.",
+          "effect_nats": 1.0770022074381511
+        },
+        {
+          "prompt": "The podcast covered[[ an]] incident at the airport.",
+          "effect_nats": 0.9360445340474447
+        },
+        {
+          "prompt": "Police are looking into[[ a]] break-in at the warehouse.",
+          "effect_nats": 0.821685791015625
+        },
+        {
+          "prompt": "The class learned about[[ the]] history of the canal.",
+          "effect_nats": 0.9628140131632487
+        },
+        {
+          "prompt": "The paper mentioned[[ a]] link between diet and sleep.",
+          "effect_nats": 0.7444712320963541
+        },
+        {
+          "prompt": "The documentary follows[[ a]] family living near the coast.",
+          "effect_nats": 0.9483029842376709
+        },
+        {
+          "prompt": "He gave a talk on[[ the]] threat to local wildlife.",
+          "effect_nats": 0.8962087631225586
+        },
+        {
+          "prompt": "The book tells the story of[[ an]] island in the Pacific.",
+          "effect_nats": 0.6731370687484741
+        },
+        {
+          "prompt": "The council voted on[[ this]] plan last week.",
+          "effect_nats": 1.1256869633992512
+        },
+        {
+          "prompt": "The newsletter mentioned[[ some]] changes to the timetable.",
+          "effect_nats": 0.8119335174560547
+        },
+        {
+          "prompt": "Students presented[[ their]] research at the fair.",
+          "effect_nats": 0.9864219029744467
+        },
+        {
+          "prompt": "Her blog post was about[[ a]] cure for hiccups.",
+          "effect_nats": 0.7750673294067383
+        },
+        {
+          "prompt": "The film is set in[[ a]] village in the mountains.",
+          "effect_nats": 0.6437351703643799
+        },
+        {
+          "prompt": "The letter warned of[[ a]] danger on the road ahead.",
+          "effect_nats": 0.711139996846517
+        },
+        {
+          "prompt": "The tour guide pointed to[[ the]] ruins of the castle.",
+          "effect_nats": 0.9947388966878256
+        },
+        {
+          "prompt": "The memo referred to[[ an]] agreement signed in May.",
+          "effect_nats": 0.6015706459681193
+        }
+      ],
+      "positive_prompt_effects": 20,
+      "mean_effect_nats": 0.8632005572319033,
+      "baseline_p95_nats": 0.021154685318469996,
+      "baseline_n": 100,
+      "raised_tail_size": 10,
+      "opposite_tail_size": 10,
+      "targets": [
+        {
+          "token": " supposed",
+          "token_id": 10171,
+          "tokenizer_text": "Ġsupposed",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 3,
+          "raw_lens_value": 6.0,
+          "signed_lens_value": 6.0
+        },
+        {
+          "token": " alleged",
+          "token_id": 10711,
+          "tokenizer_text": "Ġalleged",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 8,
+          "raw_lens_value": 4.96875,
+          "signed_lens_value": 4.96875
+        },
+        {
+          "token": " imaginary",
+          "token_id": 51052,
+          "tokenizer_text": "Ġimaginary",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 1,
+          "raw_lens_value": 6.90625,
+          "signed_lens_value": 6.90625
+        },
+        {
+          "token": " phantom",
+          "token_id": 70808,
+          "tokenizer_text": "Ġphantom",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 5,
+          "raw_lens_value": 5.34375,
+          "signed_lens_value": 5.34375
+        },
+        {
+          "token": " fictional",
+          "token_id": 44682,
+          "tokenizer_text": "Ġfictional",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 6,
+          "raw_lens_value": 5.21875,
+          "signed_lens_value": 5.21875
+        },
+        {
+          "token": " nonexistent",
+          "token_id": 88034,
+          "tokenizer_text": "Ġnonexistent",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 7,
+          "raw_lens_value": 5.125,
+          "signed_lens_value": 5.125
+        }
+      ]
+    },
+    {
+      "request": "L48-N7738-001",
+      "neuron": "L48-N7738",
+      "side": "-",
+      "request_commit": "ece79f0120e3d6a36c0245d72dd704e5b30c12e5",
+      "runner_commit": "4a81f124e0bbb483f840976fcaf6d585872c254c",
+      "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+      "k": 4.0,
+      "set_to": -18.29010772705078,
+      "outcome": "confirmed",
+      "n_prompts": 20,
+      "prompt_effects": [
+        {
+          "prompt": "The package on the porch contained[[ a]] gift from her aunt.",
+          "effect_nats": 1.2687034606933594
+        },
+        {
+          "prompt": "Our neighbors recently bought[[ an]] old farmhouse.",
+          "effect_nats": 1.2748451232910156
+        },
+        {
+          "prompt": "The teacher asked the class to describe[[ the]] picture.",
+          "effect_nats": 1.6380517482757568
+        },
+        {
+          "prompt": "Before dinner, he finished reading[[ his]] book.",
+          "effect_nats": 1.5927352905273438
+        },
+        {
+          "prompt": "The magazine ran a long piece on[[ some]] new restaurants.",
+          "effect_nats": 1.4820556640625
+        },
+        {
+          "prompt": "On the way home, we passed[[ a]] bakery.",
+          "effect_nats": 1.4736380577087402
+        },
+        {
+          "prompt": "The radio program was about[[ the]] harvest.",
+          "effect_nats": 1.2793550491333008
+        },
+        {
+          "prompt": "At the end of the trip, they visited[[ an]] aquarium.",
+          "effect_nats": 1.5852699279785156
+        },
+        {
+          "prompt": "The email was a reminder about[[ this]] weekend.",
+          "effect_nats": 1.2343416213989258
+        },
+        {
+          "prompt": "My cousin has always wanted[[ a]] garden.",
+          "effect_nats": 1.3810069561004639
+        },
+        {
+          "prompt": "The first chapter introduces[[ the]] main characters.",
+          "effect_nats": 1.4883651733398438
+        },
+        {
+          "prompt": "For her birthday, she asked for[[ a]] bicycle.",
+          "effect_nats": 1.0652799606323242
+        },
+        {
+          "prompt": "The mayor thanked[[ the]] volunteers.",
+          "effect_nats": 1.5765247344970703
+        },
+        {
+          "prompt": "In the morning, the fishermen checked[[ their]] nets.",
+          "effect_nats": 1.6181936264038086
+        },
+        {
+          "prompt": "The exhibit includes[[ several]] maps.",
+          "effect_nats": 1.5422306060791016
+        },
+        {
+          "prompt": "The company announced[[ its]] plans.",
+          "effect_nats": 1.4401798248291016
+        },
+        {
+          "prompt": "Later that evening, we watched[[ a]] film.",
+          "effect_nats": 1.351518154144287
+        },
+        {
+          "prompt": "The guidebook recommends[[ two]] trails.",
+          "effect_nats": 1.4974918365478516
+        },
+        {
+          "prompt": "The reporter asked about[[ her]] work.",
+          "effect_nats": 0.9458925724029541
+        },
+        {
+          "prompt": "Everyone at the table was talking about[[ the]] storm.",
+          "effect_nats": 1.2019765377044678
+        }
+      ],
+      "positive_prompt_effects": 20,
+      "mean_effect_nats": 1.3968827962875365,
+      "baseline_p95_nats": 0.06329846024513244,
+      "baseline_n": 100,
+      "raised_tail_size": 10,
+      "opposite_tail_size": 10,
+      "targets": [
+        {
+          "token": " date",
+          "token_id": 2457,
+          "tokenizer_text": "Ġdate",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 2,
+          "raw_lens_value": -13.625,
+          "signed_lens_value": 13.625
+        },
+        {
+          "token": " dates",
+          "token_id": 13003,
+          "tokenizer_text": "Ġdates",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 1,
+          "raw_lens_value": -14.125,
+          "signed_lens_value": 14.125
+        }
+      ]
+    },
+    {
+      "request": "L54-N9222-001",
+      "neuron": "L54-N9222",
+      "side": "-",
+      "request_commit": "6d637f0e2d7dacc87f1eed945b3c7119274dfcef",
+      "runner_commit": "2d5c10a3d298cfc9231ff6804bae74315af3b991",
+      "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+      "k": 4.0,
+      "set_to": -41.094032287597656,
+      "outcome": "confirmed",
+      "n_prompts": 20,
+      "prompt_effects": [
+        {
+          "prompt": "The package on the porch contained[[ a]] gift from her aunt.",
+          "effect_nats": 1.1013164520263672
+        },
+        {
+          "prompt": "Our neighbors recently bought[[ an]] old farmhouse.",
+          "effect_nats": 0.8304059505462646
+        },
+        {
+          "prompt": "The teacher asked the class to describe[[ the]] picture.",
+          "effect_nats": 1.8698558807373047
+        },
+        {
+          "prompt": "Before dinner, he finished reading[[ his]] book.",
+          "effect_nats": 1.307626724243164
+        },
+        {
+          "prompt": "The magazine ran a long piece on[[ some]] new restaurants.",
+          "effect_nats": 1.1031017303466797
+        },
+        {
+          "prompt": "On the way home, we passed[[ a]] bakery.",
+          "effect_nats": 0.9337406158447266
+        },
+        {
+          "prompt": "The radio program was about[[ the]] harvest.",
+          "effect_nats": 0.9985942840576172
+        },
+        {
+          "prompt": "At the end of the trip, they visited[[ an]] aquarium.",
+          "effect_nats": 1.1387557983398438
+        },
+        {
+          "prompt": "The email was a reminder about[[ this]] weekend.",
+          "effect_nats": 1.2154111862182617
+        },
+        {
+          "prompt": "My cousin has always wanted[[ a]] garden.",
+          "effect_nats": 1.069941520690918
+        },
+        {
+          "prompt": "The first chapter introduces[[ the]] main characters.",
+          "effect_nats": 1.097141981124878
+        },
+        {
+          "prompt": "For her birthday, she asked for[[ a]] bicycle.",
+          "effect_nats": 1.1504507064819336
+        },
+        {
+          "prompt": "The mayor thanked[[ the]] volunteers.",
+          "effect_nats": 1.0615198612213135
+        },
+        {
+          "prompt": "In the morning, the fishermen checked[[ their]] nets.",
+          "effect_nats": 1.117009162902832
+        },
+        {
+          "prompt": "The exhibit includes[[ several]] maps.",
+          "effect_nats": 1.1491804122924805
+        },
+        {
+          "prompt": "The company announced[[ its]] plans.",
+          "effect_nats": 1.0195722579956055
+        },
+        {
+          "prompt": "Later that evening, we watched[[ a]] film.",
+          "effect_nats": 1.1002159118652344
+        },
+        {
+          "prompt": "The guidebook recommends[[ two]] trails.",
+          "effect_nats": 1.1649062633514404
+        },
+        {
+          "prompt": "The reporter asked about[[ her]] work.",
+          "effect_nats": 1.0642709732055664
+        },
+        {
+          "prompt": "Everyone at the table was talking about[[ the]] storm.",
+          "effect_nats": 1.025705337524414
+        }
+      ],
+      "positive_prompt_effects": 20,
+      "mean_effect_nats": 1.1259361505508423,
+      "baseline_p95_nats": 0.04829895079135893,
+      "baseline_n": 100,
+      "raised_tail_size": 10,
+      "opposite_tail_size": 10,
+      "targets": [
+        {
+          "token": " driver",
+          "token_id": 5696,
+          "tokenizer_text": "Ġdriver",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 2,
+          "raw_lens_value": -6.34375,
+          "signed_lens_value": 6.34375
+        },
+        {
+          "token": " drivers",
+          "token_id": 12050,
+          "tokenizer_text": "Ġdrivers",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 3,
+          "raw_lens_value": -6.28125,
+          "signed_lens_value": 6.28125
+        },
+        {
+          "token": " push",
+          "token_id": 4585,
+          "tokenizer_text": "Ġpush",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 6,
+          "raw_lens_value": -5.71875,
+          "signed_lens_value": 5.71875
+        },
+        {
+          "token": " pushed",
+          "token_id": 15753,
+          "tokenizer_text": "Ġpushed",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 10,
+          "raw_lens_value": -5.4375,
+          "signed_lens_value": 5.4375
+        }
+      ]
+    },
+    {
+      "request": "L57-N25368-001",
+      "neuron": "L57-N25368",
+      "side": "+",
+      "request_commit": "143c92fe620d9b6870f7d83e668621ccc088afe1",
+      "runner_commit": "d3153e4c968b385bdaa20bc8f3350eeb603eec46",
+      "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+      "k": 4.0,
+      "set_to": 44.558956146240234,
+      "outcome": "confirmed",
+      "n_prompts": 12,
+      "prompt_effects": [
+        {
+          "prompt": "The clinic sent[[ a]] reminder about the annual checkup.",
+          "effect_nats": 0.6741115570068359
+        },
+        {
+          "prompt": "After the surgery, the[[ nurse]] explained the recovery plan.",
+          "effect_nats": 1.611057662963867
+        },
+        {
+          "prompt": "The hospital's new[[ wing]] opens in September.",
+          "effect_nats": 1.5629470825195313
+        },
+        {
+          "prompt": "Insurance paperwork can delay[[ treatment]] by several weeks.",
+          "effect_nats": 1.1760591506958007
+        },
+        {
+          "prompt": "The pharmacy on the corner[[ closes]] at nine.",
+          "effect_nats": 1.5487611770629883
+        },
+        {
+          "prompt": "He scheduled a[[ dentist]] appointment for Tuesday morning.",
+          "effect_nats": 1.1420869827270508
+        },
+        {
+          "prompt": "The study followed[[ patients]] for five years after discharge.",
+          "effect_nats": 1.2970846176147461
+        },
+        {
+          "prompt": "Vaccination clinics open[[ every]] morning at eight.",
+          "effect_nats": 1.4358791351318358
+        },
+        {
+          "prompt": "The department of[[ health]] issued new guidance yesterday.",
+          "effect_nats": 1.1979065895080567
+        },
+        {
+          "prompt": "Her[[ doctor]] recommended a follow-up visit next month.",
+          "effect_nats": 1.2150672912597655
+        },
+        {
+          "prompt": "The ambulance reached the[[ scene]] within minutes.",
+          "effect_nats": 1.6969709396362305
+        },
+        {
+          "prompt": "Researchers published new[[ findings]] on sleep and recovery.",
+          "effect_nats": 1.8311878204345704
+        }
+      ],
+      "positive_prompt_effects": 12,
+      "mean_effect_nats": 1.3657600005467734,
+      "baseline_p95_nats": 0.05665056149164835,
+      "baseline_n": 100,
+      "raised_tail_size": 10,
+      "opposite_tail_size": 10,
+      "targets": [
+        {
+          "token": " medical",
+          "token_id": 6593,
+          "tokenizer_text": "Ġmedical",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 1,
+          "raw_lens_value": 10.6875,
+          "signed_lens_value": 10.6875
+        },
+        {
+          "token": " doctors",
+          "token_id": 16410,
+          "tokenizer_text": "Ġdoctors",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 5,
+          "raw_lens_value": 8.75,
+          "signed_lens_value": 8.75
+        },
+        {
+          "token": " physician",
+          "token_id": 28378,
+          "tokenizer_text": "Ġphysician",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 7,
+          "raw_lens_value": 8.125,
+          "signed_lens_value": 8.125
+        },
+        {
+          "token": " healthcare",
+          "token_id": 18985,
+          "tokenizer_text": "Ġhealthcare",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 9,
+          "raw_lens_value": 8.0625,
+          "signed_lens_value": 8.0625
+        },
+        {
+          "token": " health",
+          "token_id": 2890,
+          "tokenizer_text": "Ġhealth",
+          "status": "not_in_stored_tails"
+        }
+      ]
+    },
+    {
+      "request": "L57-N5873-001",
+      "neuron": "L57-N5873",
+      "side": "+",
+      "request_commit": "e12155c42a9eeb091cd64f3ee79c82506b6824d2",
+      "runner_commit": "d3153e4c968b385bdaa20bc8f3350eeb603eec46",
+      "model": "marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97",
+      "k": 4.0,
+      "set_to": 32.23368835449219,
+      "outcome": "confirmed",
+      "n_prompts": 12,
+      "prompt_effects": [
+        {
+          "prompt": "The startup demoed[[ a]] headset that overlays graphics on the world.",
+          "effect_nats": 0.6233258247375488
+        },
+        {
+          "prompt": "Their[[ booth]] at the trade show featured interactive displays.",
+          "effect_nats": 0.9038772583007812
+        },
+        {
+          "prompt": "The[[ headset]] tracks hand movement without controllers.",
+          "effect_nats": 0.9496860504150391
+        },
+        {
+          "prompt": "Reviewers said the[[ display]] feels more immersive than last year's.",
+          "effect_nats": 0.8781204223632812
+        },
+        {
+          "prompt": "The[[ firm]] published benchmarks for its new AR platform.",
+          "effect_nats": 0.7639389038085938
+        },
+        {
+          "prompt": "Attendees tried the[[ prototype]] in the demo hall.",
+          "effect_nats": 0.7514266967773438
+        },
+        {
+          "prompt": "The[[ launch]] event streamed to thousands of viewers.",
+          "effect_nats": 0.80877685546875
+        },
+        {
+          "prompt": "Its[[ engine]] renders overlays with low latency.",
+          "effect_nats": 0.7011902332305908
+        },
+        {
+          "prompt": "The[[ company]] partnered with an optics manufacturer.",
+          "effect_nats": 0.5977554321289062
+        },
+        {
+          "prompt": "Early[[ builds]] of the software shipped to testers.",
+          "effect_nats": 0.5844039916992188
+        },
+        {
+          "prompt": "The[[ panel]] discussed spatial computing trends.",
+          "effect_nats": 0.8352868556976318
+        },
+        {
+          "prompt": "Their[[ roadmap]] puts the consumer version two years out.",
+          "effect_nats": 0.7090950012207031
+        }
+      ],
+      "positive_prompt_effects": 12,
+      "mean_effect_nats": 0.7589069604873657,
+      "baseline_p95_nats": 0.0289103423555692,
+      "baseline_n": 100,
+      "raised_tail_size": 10,
+      "opposite_tail_size": 10,
+      "targets": [
+        {
+          "token": " reality",
+          "token_id": 8903,
+          "tokenizer_text": "Ġreality",
+          "status": "not_in_stored_tails"
+        },
+        {
+          "token": "ality",
+          "token_id": 2786,
+          "tokenizer_text": "ality",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 4,
+          "raw_lens_value": 6.28125,
+          "signed_lens_value": 6.28125
+        },
+        {
+          "token": " re",
+          "token_id": 312,
+          "tokenizer_text": "Ġre",
+          "status": "not_in_stored_tails"
+        },
+        {
+          "token": "-re",
+          "token_id": 5621,
+          "tokenizer_text": "-re",
+          "status": "in_raised_tail",
+          "raised_tail_rank": 2,
+          "raw_lens_value": 9.6875,
+          "signed_lens_value": 9.6875
+        }
+      ]
+    }
+  ]
+}
