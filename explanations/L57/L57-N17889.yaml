@@ -1,0 +1,71 @@
+neuron: L57-N17889
+data: pilot/fineweb-10m-sparse
+label: "Context-dependent pronouns and contraction cues"
+positive:
+  status: unclear
+  cue_type: grammar
+  explanation: >-
+    The strongest positive activations occur on it, that and there in contexts
+    without an immediately following contraction suffix. All 32 positive exemplars
+    use these words, and 17 immediately precede was, suggesting a preference for
+    particular uncontracted grammatical contexts rather than past tense alone.
+  fires_on: >-
+    Examples include there before was (+109.5, rank 0), it before only agreed
+    (+98, rank 1), and it before was time (+70, rank 3). None of the 40 positive
+    exemplars from five randomly selected layer-57 control neurons uses it, that
+    or there. In the supplementary Capybara probe, the shared prefix "Is it"
+    produces +11.0625 in ten animal substitutions, representing one distinct
+    prefix rather than ten independent observations.
+  not_on: >-
+    In pilot/fineweb-1m, document 0, none of 25 subject-like tokens immediately
+    preceding a contraction exceeds the positive q99 threshold of 2.8133.
+    Only 2 of 5 occurrences of it before was exceed that threshold; in the
+    Capybara probe neither of the two occurrences does. The positive cue
+    is therefore not established as a general past-tense detector.
+  evidence: [0, 1, 2, 3, 4, 6, 9, 12, 14, 18, 20, 28]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Strong negative activations are associated with tokens preceding contracted
+    auxiliaries, especially pronouns before 's, 're and 'm. This is consistent
+    with anticipation of a contraction, but does not establish a causal effect
+    on the next-token distribution.
+  fires_on: >-
+    26 of the 32 strongest negative exemplars precede a contraction suffix;
+    these include That before 's (-328, rank 0), you before 're (-266, rank 2),
+    who before 's (-218, rank 5), and i before 'm (-197, rank 11).
+    None of the 40 negative control exemplars from neurons 20953, 3648, 819,
+    24300 and 9012 precedes such a suffix. In the dense FineWeb sample,
+    19 of 25 subject-like tokens before contractions cross the negative q99
+    threshold (-25.0287), compared with 20 of 121 in other contexts in document 0.
+    Restricting to token ID 433 (space-prefixed lowercase it), the counts are
+    7 of 7 versus 3 of 15. In Capybara the repeated prefix ending in It before
+    's produces -60.5; the separate I'm example produces only -6.53125.
+  not_on: >-
+    The neuron is often weak on pronouns outside contraction contexts, but
+    counterexamples include company before are (rank 3), We before are (rank 4),
+    and there before is (rank 26). None of the five controls crosses its own
+    negative q99 threshold at the 25 subject-like pre-contraction positions in
+    dense FineWeb document 0. The other two dense documents contain no such
+    pre-contraction positions and no threshold-crossing target activations.
+  evidence: [0, 1, 2, 5, 6, 8, 10, 11, 12, 15, 22, 25, 27, 31]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both poles appear related to grammatical continuation after pronouns or
+  other subject-like tokens, with negative activation associated with
+  contractions and positive activation with a narrower set of uncontracted
+  contexts. This relation is tentative. Evidence is drawn from atlas revision
+  6402b9eb747e285b2809d0c51a1b1b8bc2da27a8, using the broad FineWeb exemplars,
+  6141 non-BOS dense FineWeb positions across three documents, and 3455
+  Capybara probe positions across 253 prompts. The dense threshold crossings
+  are concentrated in one FineWeb document and two repeated Capybara prefixes.
+  A controlled activation test with matched target tokens and varied prefixes
+  would be needed to distinguish contraction expectation from other syntax
+  and document-style effects.
+by:
+  github: chaewon-research
+  method: human
