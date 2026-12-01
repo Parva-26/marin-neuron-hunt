@@ -1,0 +1,28 @@
+type: contrast
+neuron: L40-N947
+side: '-'
+pairs:
+- high: The panel reached a decision;[[ not]] everyone agreed.
+  low: The panel did[[ not]] reach a unanimous decision.
+- high: The shipment arrived;[[ not]] all packages were intact.
+  low: The packages were[[ not]] all intact.
+- high: The survey was completed;[[ not]] every resident responded.
+  low: The survey did[[ not]] receive responses from every resident.
+- high: The device was repaired;[[ not]] without difficulty.
+  low: The device was[[ not]] repaired without difficulty.
+- high: The meeting ended early;[[ not]] much was accomplished.
+  low: The meeting did[[ not]] accomplish much.
+- high: The application was approved;[[ not]] immediately, though.
+  low: The application was[[ not]] approved immediately.
+- high: The results were published;[[ not]] all were convincing.
+  low: The results were[[ not]] all convincing.
+- high: The team completed the project;[[ not]] on time.
+  low: The team did[[ not]] complete the project on time.
+- high: The evacuation began;[[ not]] everyone escaped.
+  low: The occupants did[[ not]] all escape.
+- high: The proposal received support;[[ not]] from everyone.
+  low: The proposal did[[ not]] receive support from everyone.
+by:
+  github: SanjeevAmbalam
+  method: agent
+  model: ChatGPT
