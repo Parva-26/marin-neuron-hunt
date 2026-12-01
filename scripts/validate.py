@@ -87,6 +87,13 @@ def main():
     errors = []
     count = 0
     for path in sorted((ROOT / "explanations").rglob("*")):
+        # SAE analysis reports follow the Markdown format specified by task #19.
+        if (
+            path.is_file()
+            and path.parent == ROOT / "explanations" / "sae"
+            and path.suffix == ".md"
+        ):
+            continue
         if path.is_file() and path.name != ".gitkeep" and path.suffix not in (".yaml", ".yml"):
             errors.append(f"{path}: explanation files must end in .yaml")
         if path.is_file() and path.suffix in (".yaml", ".yml"):
