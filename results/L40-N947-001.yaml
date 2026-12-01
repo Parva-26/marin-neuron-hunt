@@ -1,0 +1,84 @@
+request: L40-N947-001
+type: contrast
+outcome: refuted
+reason: null
+summary:
+  threshold: 1.0649856328964233
+  pairs_in_predicted_direction: 0.7
+  mean_diff: 1.843768310546875
+  mean_diff_needed: 0.5324928164482117
+per_prompt:
+- high: The panel reached a decision;[[ not]] everyone agreed.
+  low: The panel did[[ not]] reach a unanimous decision.
+  act_high: -3.078125
+  act_low: 1.0703125
+  diff: 4.1484375
+- high: The shipment arrived;[[ not]] all packages were intact.
+  low: The packages were[[ not]] all intact.
+  act_high: -0.8984375
+  act_low: 2.546875
+  diff: 3.4453125
+- high: The survey was completed;[[ not]] every resident responded.
+  low: The survey did[[ not]] receive responses from every resident.
+  act_high: 3.28125
+  act_low: 0.75390625
+  diff: -2.52734375
+- high: The device was repaired;[[ not]] without difficulty.
+  low: The device was[[ not]] repaired without difficulty.
+  act_high: -0.3203125
+  act_low: 2.625
+  diff: 2.9453125
+- high: The meeting ended early;[[ not]] much was accomplished.
+  low: The meeting did[[ not]] accomplish much.
+  act_high: -2.84375
+  act_low: 0.875
+  diff: 3.71875
+- high: The application was approved;[[ not]] immediately, though.
+  low: The application was[[ not]] approved immediately.
+  act_high: -1.890625
+  act_low: 4.59375
+  diff: 6.484375
+- high: The results were published;[[ not]] all were convincing.
+  low: The results were[[ not]] all convincing.
+  act_high: 4.03125
+  act_low: 0.392578125
+  diff: -3.638671875
+- high: The team completed the project;[[ not]] on time.
+  low: The team did[[ not]] complete the project on time.
+  act_high: -4.625
+  act_low: 0.00994873046875
+  diff: 4.63494873046875
+- high: The evacuation began;[[ not]] everyone escaped.
+  low: The occupants did[[ not]] all escape.
+  act_high: 2.9375
+  act_low: 1.7890625
+  diff: -1.1484375
+- high: The proposal received support;[[ not]] from everyone.
+  low: The proposal did[[ not]] receive support from everyone.
+  act_high: 0.52734375
+  act_low: 0.90234375
+  diff: 0.375
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: d4382fa342930693c19ddd79d21f598b82ca7ea5
+request_commit: bc9f9e381c844c8b88399da036080b64945be713
+gpu: NVIDIA H200
+date: '2026-12-01'
+seconds: 2.2
+atlas_stats:
+  n: 9995501.0
+  mean: -0.008972560055553913
+  std: 0.3141944110393524
+  frac_pos: 0.4730687439441681
+  max: 20.625
+  min: -28.875
+  scale_abs_p999: 3.889051914215088
+  pos_q5: 0.07986265420913696
+  pos_q9: 0.3162277638912201
+  pos_q99: 1.1547819375991821
+  pos_q999: 3.5866377353668213
+  pos_q9999: 6.853895664215088
+  neg_q5: 0.08659642934799194
+  neg_q9: 0.3162277638912201
+  neg_q99: 1.0649856328964233
+  neg_q999: 3.889051914215088
+  neg_q9999: 9.474635124206543
