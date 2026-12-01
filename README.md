@@ -143,6 +143,7 @@ ids no longer credit anyone. Work credited that way was carried over to the Task
 
 ```
 explanations/L<layer>/L<layer>-N<neuron>.yaml   one per neuron, both sides
+explanations/sae/                               SAE analysis reports
 requests/<neuron>-<nnn>.yaml                    confirmation-experiment requests
 results/<neuron>-<nnn>.yaml                     written by the daily runner
 requests/<request id>/DESIGN.md                 the design of a custom (type E) request

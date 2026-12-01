@@ -23,3 +23,22 @@ python -u extend_sampling.py --root reproduction
 ```
 
 The preparation step verifies file sizes and SHA-256 digests, and reuses cached files when available. The evaluation reads cached files only; it refuses to overwrite an existing output. No SAE training or Marin forward pass is required. Floating-point results may vary slightly with hardware or BLAS implementation; the output also includes runtime measurements. The archived output is the record of the original run, not a byte-identical target for a new execution.
+
+## Regenerate the summary CSV
+
+```bash
+python generate_expanded_summary.py --output regenerated_summary.csv
+```
+
+The generator reconstructs the 76 summary records from the archived expanded JSON. The original CSV is left unchanged. `verify_results.py` checks the committed CSV against the archive.
+
+## Sparse-target reconstruction
+
+`sparse_target_fvu.py` re-encodes only the atlas-style top-64 condition on the original 192 follow-up positions. It uses the pinned cached inputs and checks the original archive and source hashes. It reports centered FVU and the uncentered error ratio against both dense and zero-filled sparse targets, with an archived-code comparison. The supplementary results are in `sparse_target_results.json`.
+
+```bash
+python sparse_target_fvu.py --self-test
+python sparse_target_fvu.py --root reproduction --output reproduction/sparse_target_results.json
+```
+
+Prepare `reproduction` as above before running the supplementary script. The original cache directory containing `pilot_results.json` and `hf_cache` can also be used as `--root`. The supplementary script does not download inputs or overwrite existing outputs.
