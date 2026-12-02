@@ -1,0 +1,17 @@
+type: contrast
+neuron: L38-N6791
+side: "-"
+pairs:
+  - {high: "After the meeting, I still don't know[[ what]]", low: "After the meeting, I finally know[[ what]]"}
+  - {high: "We are not sure[[ where]]", low: "We know exactly[[ where]]"}
+  - {high: "The coach seems lost about[[ what]]", low: "The coach seems clear about[[ what]]"}
+  - {high: "I have no idea[[ how]]", low: "I have a clear plan for[[ how]]"}
+  - {high: "Nobody could figure out[[ what]]", low: "Everybody could see[[ what]]"}
+  - {high: "Confused, he kept asking[[ what]]", low: "Calmly, he kept explaining[[ what]]"}
+  - {high: "The police wanted to know[[ what]]", low: "The police wanted to tell us[[ what]]"}
+  - {high: "I am at a loss as to[[ what]]", low: "I am in no doubt as to[[ what]]"}
+  - {high: "They were wondering[[ where]]", low: "They were telling us[[ where]]"}
+  - {high: "Still unclear on[[ what]]", low: "Already clear on[[ what]]"}
+  - {high: "If you don't know[[ where]]", low: "If you already know[[ where]]"}
+  - {high: "Parents often wonder[[ how]]", low: "Parents often explain[[ how]]"}
+by: {github: roshaneyshah, method: human}
