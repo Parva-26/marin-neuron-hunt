@@ -1,0 +1,34 @@
+neuron: L53-N5637
+data: pilot/fineweb-10m-sparse
+label: "manorial records and ear anatomy; inconclusive"
+positive:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Top firings include ear-anatomy/otolaryngology phrases ("the infection itself is named Otitis", "The ear
+    is divided anatomically and clinically into 3 parts - The External ear") and scientific citation
+    author-name lists ("Ward SRL, Martin GR, Wing AM, van Casteren A"), but a random 40 strong firings (act 5.5
+    or more) support this for only about 7 of 40, with the rest scattered across unrelated medical, legal, and
+    award-list text.
+  fires_on: "no dominant pattern confirmed — ear-anatomy and citation-author lists recur but weakly"
+  not_on: "untested"
+  evidence: [0, 1, 2, 12, 14, 19]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Top firings include antiquarian English manorial/parish legal records ("held the manor for life", "the
+    parish was inclosed in", "knight's service... a decayed and reputed manor"), repeated enumerations of
+    English village names (Shanklin, Ventnor, Merstone, Wroxall; Whiteley Bank, Brading, Apse Heath,
+    Alverstone), and biblical genealogy ("of the tribe of Manasseh, and of the family of"), but this holds for
+    only about 11 of a random 40 strong firings (act -7.5 or less).
+  fires_on: "no dominant pattern confirmed — manorial/parish records and village-name lists recur but weakly"
+  not_on: "untested"
+  evidence: [1, 2, 6, 8, 12, 13, 14, 17, 18, 24, 33]
+  verification: untested
+relation: none
+relation_note: >-
+  Neither side's thread is strong enough to confirm, so no relation between the sides can be established.
+by:
+  - {github: roshaneyshah, method: human}
