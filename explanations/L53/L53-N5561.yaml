@@ -1,0 +1,39 @@
+neuron: L53-N5561
+data: pilot/fineweb-10m-sparse
+label: "casino bonus text: finance/cycling vs sports events"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: semantic-topic
+  explanation: >-
+    Fires on online casino/betting bonus boilerplate ("50 deposit bonus requirements", "35 free spins", "vip
+    level 2, click redeem", "mobile casino software... cool cat") alongside mining-exploration and
+    investment-announcement press releases ("significant gold results from diamond drilling at its wholly
+    owned... property", "under a sale and leaseback agreement", "underwriting of equity fund raising
+    transactions such as initial public offerings") and cycling-news text ("told Cyclingnews", cyclist team
+    rosters). About 19 of a random 40 strong firings (act 6.6 or more) fit.
+  fires_on: "deposit bonus, free spins, wholly owned property, diamond drilling, sale and leaseback, Cyclingnews"
+  not_on: "untested"
+  evidence: [2, 4, 6, 7, 10, 11, 13, 14, 15, 16, 21, 22, 24, 28, 29, 31, 33, 34, 36]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: semantic-topic
+  explanation: >-
+    Fires on sports-event/competition text (swimming championships, horse racing, motorsport, water-sports
+    activities: "UK Cold Water Swimming Championships", "Gold Cup at Cheltenham", "Kentucky Speedway") and
+    online gambling/betting-site boilerplate ("round-the-clock multichannel hotline, LIVE chat", "LIVE
+    casinos... bookmaker", "diversify the betting line", "10-turn spin"). About 15 of a random 40 strong
+    firings (act -7.1 or less) fit.
+  fires_on: "swimming championship, Gold Cup, Speedway, LIVE chat hotline, betting line, free spins"
+  not_on: "untested"
+  evidence: [2, 3, 8, 9, 10, 11, 13, 16, 21, 23, 29, 31, 32, 33, 36]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides share a thread of online gambling/betting-site boilerplate language, but differ in the
+  press-release domain it's paired with: finance/mining-investment and cycling news on the positive side,
+  versus sports-event and horse-racing announcements on the negative side.
+by:
+  - {github: roshaneyshah, method: human}
