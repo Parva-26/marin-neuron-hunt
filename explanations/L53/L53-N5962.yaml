@@ -1,0 +1,36 @@
+neuron: L53-N5962
+data: pilot/fineweb-10m-sparse
+label: "fantasy/historical narrative vs named-individual lists"
+positive:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Top firings are dominated by enumerated lists of named individuals, especially NHL and NBA players
+    ("Andrei Kirilenko", "Pavel Datsyuk", "David Krejci", "Antti Niemi") and academic citation author lists
+    ("Hörmander, Mohammed, Nicola, and Shubin"), but this pattern holds for only about 9 of a random 40 strong
+    firings (act 6.6 or more); most of the random sample is scattered across unrelated geography, medicine, and
+    quoted dialogue.
+  fires_on: "no dominant pattern confirmed — named-individual/roster enumerations recur but weakly"
+  not_on: "untested"
+  evidence: [4, 9, 20, 23]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: semantic-topic
+  explanation: >-
+    Fires on prose resembling medieval/fantasy historical narrative, especially passages echoing A Song of Ice
+    and Fire-style text ("Two Kingsguard abandoned Maegor's cause and Queen Rhaena", "the Kingsguard defeated,
+    and Prince Aegon and Princess Rhaena", "An even larger battle was fought at the Great Fork of the
+    Black[water]"), interspersed with biblical passages and antiquarian geography/legal fragments. About 13 of
+    a random 40 strong firings (act -7.9 or less) fit.
+  fires_on: "Kingsguard, Rhaena, Aegon, Blackwater, Apostle Paul, robe ... crucify"
+  not_on: "untested"
+  evidence: [1, 10, 16, 17, 19, 20, 21, 24, 28, 31, 35, 37, 38]
+  verification: untested
+relation: none
+relation_note: >-
+  The positive side's job is unconfirmed, so no relation to the negative side's fantasy/historical-narrative
+  theme can be established.
+by:
+  - {github: roshaneyshah, method: human}
