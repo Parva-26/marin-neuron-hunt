@@ -1,0 +1,31 @@
+neuron: L53-N6015
+data: pilot/fineweb-10m-sparse
+label: "administrative/place-name text; unclear"
+positive:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Top firings mix football/cycling results ("Burnley 4-2 Tottenham", cycling team rosters like "Duval –
+    Prodir, Team CSC, Milram and T-Mobile"), scientific/medical terms ("ionized calcium binding"), and place
+    names, but a random 40 strong firings (act 5.5 or more) show no single dominant topic.
+  fires_on: "no clear pattern"
+  not_on: "untested"
+  evidence: []
+  verification: untested
+negative:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Top firings touch on legal/administrative boilerplate ("it is ordered... that the County Court shalbe
+    held"), government office titles ("DOC Secretary John Wetzel", "DPW Director Alfred H."), and place/airport
+    codes ("Antigua (ANU)", "Terminal 2"), but a random 40 strong firings (act -7.1 or less) show no consistent
+    shared topic.
+  fires_on: "no clear pattern"
+  not_on: "untested"
+  evidence: []
+  verification: untested
+relation: none
+relation_note: >-
+  Neither side converges on a clear, reproducible theme across the random sample.
+by:
+  - {github: roshaneyshah, method: human}
