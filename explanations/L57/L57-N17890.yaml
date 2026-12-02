@@ -1,0 +1,70 @@
+neuron: L57-N17890
+data: pilot/fineweb-10m-sparse
+label: "Quantity-associated continuations and unclear negative cues"
+positive:
+  status: unclear
+  cue_type: next-token
+  explanation: >-
+    Strong positive exemplars often occur immediately before expressions of
+    abundance or quantity, including a lot, plenty and countless. The
+    contextual cue remains unresolved, particularly because several examples
+    come from similar, awkwardly worded passages about dumpster capacity.
+  fires_on: >-
+    A case-insensitive rule matching six continuation expressions (a lot,
+    plenty, countless, great deals, thousands and tons) identifies 14 of 32
+    positive exemplars, compared with none of 32 negative exemplars or 320
+    exemplars from five random layer-57 neurons. Examples include have before
+    great deals (+30.5, rank 2), from before countless (+28.375, rank 3),
+    and for before plenty (+27.875, rank 4). After excluding 252 discovery
+    documents from the sparse pilot, 33 of 4,153 matching contexts have
+    recorded positive q99 crossings, each in a distinct document; 10 cross
+    positive q999. The corresponding counts for other contexts are
+    22,821 of 9,419,932 and 2,011 of 9,419,932. These are observed lower
+    bounds, not complete crossing rates.
+  not_on: >-
+    In pilot/fineweb-1m, none of three matching contexts crosses positive
+    q99 (3.3077); all are from one document, with activations between
+    +0.0794 and +0.1884. Matching the same token in the same document
+    gives a case-weighted mean difference of +0.0834, close to two random
+    controls (+0.0719 and +0.0772). The sparse matched comparison gives
+    25 of 3,206 versus 348 of 57,306 recorded q99 crossings, but missing
+    values prevent establishing the direction of the true rate difference.
+    Quantity continuations alone do not establish strong firing.
+  evidence: [0, 2, 3, 4, 5, 6, 10, 11, 12, 14, 17, 23, 27, 31]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Punctuation and structural boundaries occur among the strongest negative
+    exemplars, but the remaining examples span diverse tokens and contexts.
+    The dense evidence does not support a general punctuation cue.
+  fires_on: >-
+    A punctuation-only display-token rule identifies 11 of 32 negative
+    exemplars, versus none of 32 positive exemplars and 11 of 160 negative
+    exemplars from the random controls. Examples include a closing quotation
+    mark (-21.75, rank 2), a list hyphen (-21.625, rank 3) and a comma
+    (-15.625, rank 28). Strong negative activations also occur on ordinary
+    words, such as the (-20.375, rank 4).
+  not_on: >-
+    In pilot/fineweb-1m, only 1 of 931 punctuation positions crosses negative
+    q99 (magnitude 3.5866), compared with 5 of 5,210 other positions. The
+    six crossings are too few to establish a difference, and the raw
+    display-token heuristic does not capture all formatting cues.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 14, 26, 28, 30]
+  verification: untested
+relation: none
+relation_note: >-
+  No relationship between the two poles has been established; neither pole
+  is silent, and an absence or mirror relationship is not supported. The
+  analyses use atlas revision 6402b9eb747e285b2809d0c51a1b1b8bc2da27a8.
+  The dense sample includes 6,141 non-BOS positions across three documents.
+  Continuations are retrospective annotations, not future input to the
+  model. The sparse audit is document-disjoint from the discovery exemplars,
+  but paraphrase overlap is not ruled out. No causal experiment was run.
+# Human contributor attribution; AI-assisted analysis and drafting.
+# Review only: Station House AGENTS.md requires agent-method disclosure
+# for agent-written explanations. Resolve this before submitting.
+by:
+  github: chaewon-research
+  method: human
