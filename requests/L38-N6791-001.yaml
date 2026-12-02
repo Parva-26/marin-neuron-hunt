@@ -3,15 +3,43 @@ neuron: L38-N6791
 side: "-"
 pairs:
   - {high: "After the meeting, I still don't know[[ what]]", low: "After the meeting, I finally know[[ what]]"}
+  - {high: "Hours later, she still didn't know[[ what]]", low: "Hours later, she finally knew[[ what]]"}
   - {high: "We are not sure[[ where]]", low: "We know exactly[[ where]]"}
+  - {high: "Honestly, we're not certain[[ where]]", low: "Honestly, we're certain[[ where]]"}
   - {high: "The coach seems lost about[[ what]]", low: "The coach seems clear about[[ what]]"}
+  - {high: "The manager looks lost about[[ what]]", low: "The manager looks clear about[[ what]]"}
   - {high: "I have no idea[[ how]]", low: "I have a clear plan for[[ how]]"}
+  - {high: "She has no clue[[ how]]", low: "She has a clear idea of[[ how]]"}
   - {high: "Nobody could figure out[[ what]]", low: "Everybody could see[[ what]]"}
+  - {high: "None of us could work out[[ what]]", low: "All of us could see[[ what]]"}
   - {high: "Confused, he kept asking[[ what]]", low: "Calmly, he kept explaining[[ what]]"}
+  - {high: "Puzzled, she kept asking[[ what]]", low: "Patiently, she kept explaining[[ what]]"}
   - {high: "The police wanted to know[[ what]]", low: "The police wanted to tell us[[ what]]"}
+  - {high: "The reporters wanted to find out[[ what]]", low: "The reporters wanted to report[[ what]]"}
   - {high: "I am at a loss as to[[ what]]", low: "I am in no doubt as to[[ what]]"}
+  - {high: "We were at a loss as to[[ what]]", low: "We were in no doubt as to[[ what]]"}
   - {high: "They were wondering[[ where]]", low: "They were telling us[[ where]]"}
+  - {high: "The kids kept wondering[[ where]]", low: "The kids kept telling us[[ where]]"}
   - {high: "Still unclear on[[ what]]", low: "Already clear on[[ what]]"}
+  - {high: "It is still unclear[[ what]]", low: "It is already clear[[ what]]"}
   - {high: "If you don't know[[ where]]", low: "If you already know[[ where]]"}
+  - {high: "If they don't know[[ where]]", low: "If they already know[[ where]]"}
   - {high: "Parents often wonder[[ how]]", low: "Parents often explain[[ how]]"}
+  - {high: "Teachers often wonder[[ how]]", low: "Teachers often explain[[ how]]"}
+  - {high: "I don't know[[ what]]", low: "I don't doubt[[ what]]"}
+  - {high: "They don't know[[ what]]", low: "They don't doubt[[ what]]"}
+  - {high: "She isn't sure[[ where]]", low: "She isn't confused about[[ where]]"}
+  - {high: "He isn't sure[[ where]]", low: "He isn't confused about[[ where]]"}
+  - {high: "We can't figure out[[ how]]", low: "We can't forget[[ how]]"}
+  - {high: "I can't figure out[[ how]]", low: "I can't forget[[ how]]"}
+  - {high: "He has no idea[[ what]]", low: "He has no doubt about[[ what]]"}
+  - {high: "She has no idea[[ what]]", low: "She has no doubt about[[ what]]"}
+  - {high: "Nobody knows[[ where]]", low: "Nobody forgets[[ where]]"}
+  - {high: "No one knows[[ where]]", low: "No one forgets[[ where]]"}
+  - {high: "They didn't understand[[ what]]", low: "They didn't deny[[ what]]"}
+  - {high: "We didn't understand[[ what]]", low: "We didn't deny[[ what]]"}
+  - {high: "I'm not certain[[ how]]", low: "I'm not surprised by[[ how]]"}
+  - {high: "He's not certain[[ how]]", low: "He's not surprised by[[ how]]"}
+  - {high: "You don't know[[ where]]", low: "You don't question[[ where]]"}
+  - {high: "We don't know[[ where]]", low: "We don't question[[ where]]"}
 by: {github: roshaneyshah, method: human}
