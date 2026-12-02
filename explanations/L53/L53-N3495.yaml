@@ -1,0 +1,33 @@
+neuron: L53-N3495
+data: pilot/fineweb-10m-sparse
+label: "scattered topics; no clear pattern"
+positive:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Top firings touch on a mix of detox-procedure stages ("the detoxing procedure is assistance"), bus routes
+    ("Take the bus 77 from the centre of"), regulatory citations ("Title 21 CFR Part"), and airline hub
+    descriptions, but a random 40 strong firings (act 6.6 or more) show no shared topic — mostly common words,
+    numbers, and commas inserted into unrelated sentences.
+  fires_on: "no clear pattern"
+  not_on: "untested"
+  evidence: []
+  verification: untested
+negative:
+  status: unclear
+  cue_type: none
+  explanation: >-
+    Top firings touch on theme-park/amusement content ("site of Astroland", "ramp to the Coney"), professional
+    wrestling commentary ("Street Profits present", "Johnny 3 Tears"), esports results (Immortals, Cloud9), and
+    vendor-security business text (BitSight), but a random 40 strong firings (act -5.8 or less) show no shared
+    topic beyond common words and punctuation in otherwise unrelated sentences.
+  fires_on: "no clear pattern"
+  not_on: "untested"
+  evidence: []
+  verification: untested
+relation: none
+relation_note: >-
+  Neither side shows a dominant, reproducible theme across the random sample; the top exemplars for both sides
+  look like a grab-bag of unrelated domains.
+by:
+  - {github: roshaneyshah, method: human}
