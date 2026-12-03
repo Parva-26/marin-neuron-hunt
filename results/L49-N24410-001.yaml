@@ -1,0 +1,164 @@
+request: L49-N24410-001
+type: contrast
+outcome: confirmed
+reason: null
+summary:
+  threshold: 3.307739019393921
+  pairs_in_predicted_direction: 0.875
+  mean_diff: 7.9612782796223955
+  mean_diff_needed: 1.6538695096969604
+per_prompt:
+- high: Detectives say the warehouse fire was started on purpose, and that the man who started it acted[[ with]] a clear plan.
+  low: Detectives say the warehouse fire was started by accident, and that the man who started it acted[[ with]] a clear plan.
+  act_high: 16.0
+  act_low: 8.5
+  diff: 7.5
+- high: The nurse gave the patient ten times the dose on purpose, and the board asked whether she had[[ any]] reason to.
+  low: The nurse gave the patient ten times the dose by mistake, and the board asked whether she had[[ any]] reason to.
+  act_high: 11.75
+  act_low: 4.0625
+  diff: 7.6875
+- high: He wiped the company's customer files deliberately the night before he quit, and nobody knows what he[[ was]] thinking.
+  low: He wiped the company's customer files accidentally the night before he quit, and nobody knows what he[[ was]] thinking.
+  act_high: 16.375
+  act_low: 14.4375
+  diff: 1.9375
+- high: Witnesses say the driver swerved into the cyclist deliberately, and the police are asking what[[ his]] reasons were.
+  low: Witnesses say the driver swerved into the cyclist accidentally, and the police are asking what[[ his]] reasons were.
+  act_high: 6.21875
+  act_low: 3.796875
+  diff: 2.421875
+- high: The engineer switched off the leak alarm on purpose, and he did it[[ with]] a steady hand.
+  low: The engineer switched off the leak alarm by mistake, and he did it[[ with]] a steady hand.
+  act_high: 28.375
+  act_low: 22.0
+  diff: 6.375
+- high: The accountant moved the charity's money into another account on purpose, and the auditors want to know[[ why]] he
+    did it.
+  low: The accountant moved the charity's money into another account by mistake, and the auditors want to know[[ why]] he
+    did it.
+  act_high: 0.375
+  act_low: -0.0169677734375
+  diff: 0.3919677734375
+- high: The chemist added the toxin to the batch on purpose, and the court will decide whether she acted[[ with]] full knowledge.
+  low: The chemist added the toxin to the batch by mistake, and the court will decide whether she acted[[ with]] full knowledge.
+  act_high: 28.75
+  act_low: 23.75
+  diff: 5.0
+- high: The landlord cut off the tenants' heating deliberately, and they say he did it[[ for]] one reason.
+  low: The landlord cut off the tenants' heating accidentally, and they say he did it[[ for]] one reason.
+  act_high: 8.0625
+  act_low: 13.6875
+  diff: -5.625
+- high: The pilot steered the plane off course on purpose, and investigators are studying[[ his]] state of mind.
+  low: The pilot steered the plane off course by mistake, and investigators are studying[[ his]] state of mind.
+  act_high: 0.78125
+  act_low: -0.1005859375
+  diff: 0.8818359375
+- high: She left the gate open on purpose, and the neighbour's dog ran into the road; she did it[[ with]] a smile.
+  low: She left the gate open by accident, and the neighbour's dog ran into the road; she did it[[ with]] a smile.
+  act_high: 43.5
+  act_low: 15.625
+  diff: 27.875
+- high: He only offered to help the old widow with her savings because he wanted them for himself; he came[[ with]] a plan.
+  low: He only offered to help the old widow with her savings because he cared about her a lot; he came[[ with]] a plan.
+  act_high: 22.0
+  act_low: 12.0625
+  diff: 9.9375
+- high: The new manager was friendly to everyone, but it was all an act to get them fired later; her smile[[ was]] a mask.
+  low: The new manager was friendly to everyone, and it was not an act, she liked them all; her smile[[ was]] a gift.
+  act_high: 2.203125
+  act_low: 7.21875
+  diff: -5.015625
+- high: The website asks for your bank password so the scammers can empty your account, and the people behind it[[ have]]
+    done this before.
+  low: The website asks for your library card number so you can borrow e-books, and the people behind it[[ have]] done this
+    before.
+  act_high: 4.75
+  act_low: 1.0859375
+  diff: 3.6640625
+- high: The donor gave the school a large gift only to get his name cleared in the bribery case; his motives[[ were]] plain.
+  low: The donor gave the school a large gift because his own children studied there; his motives[[ were]] plain.
+  act_high: 14.8125
+  act_low: 4.125
+  diff: 10.6875
+- high: Some visitors to the server are attackers who try to break in, and people[[ with]] that kind of goal are common.
+  low: Some visitors to the server are students who try to learn, and people[[ with]] that kind of goal are common.
+  act_high: 28.5
+  act_low: 3.984375
+  diff: 24.515625
+- high: The adviser praised the plan in public while secretly working to make it fail; behind the praise[[ was]] a different
+    aim.
+  low: The adviser praised the plan in public and worked hard to make it succeed; behind the praise[[ was]] a different aim.
+  act_high: 3.0625
+  act_low: 0.9140625
+  diff: 2.1484375
+- high: The stranger in the van kept offering the children sweets to lure them inside, and the parents asked what[[ he]] wanted.
+  low: The ice cream seller in the van kept offering the children free samples, and the parents asked what[[ he]] wanted.
+  act_high: 5.71875
+  act_low: 12.6875
+  diff: -6.96875
+- high: The company hid the safety report so it could keep selling the faulty heaters, and the judge asked about[[ its]] intentions.
+  low: The company published the safety report and recalled the faulty heaters at once, and the judge asked about[[ its]]
+    intentions.
+  act_high: 7.21875
+  act_low: 1.46875
+  diff: 5.75
+- high: My cousin flatters our grandmother every week because he wants to be put in her will; he visits[[ with]] one goal.
+  low: My cousin visits our grandmother every week because he loves her stories and her cooking; he visits[[ with]] one goal.
+  act_high: 2.28125
+  act_low: 2.15625
+  diff: 0.125
+- high: The rival team's coach sent them a fake schedule to make them miss the final, and everyone knew[[ what]] he meant
+    by it.
+  low: The rival team's coach sent them the new schedule so they would not miss the final, and everyone knew[[ what]] he meant
+    by it.
+  act_high: 11.4375
+  act_low: 6.03125
+  diff: 5.40625
+- high: Not all web robots follow robots.txt. Some people[[ with]] bad intentions may build robots that ignore it.
+  low: All web robots on this list follow robots.txt. Some people[[ with]] bad intentions may build robots that ignore it.
+  act_high: 58.0
+  act_low: 18.625
+  diff: 39.375
+- high: The tool has been brought to students, parents, and teachers alike, but there are people who use it[[ with]] malicious
+    intent.
+  low: The tool has been brought to students, parents, and teachers alike, and there are people who use it[[ with]] malicious
+    intent.
+  act_high: 34.0
+  act_low: 7.4375
+  diff: 26.5625
+- high: When you ask, you do not receive, because you ask[[ with]] wrong motives.
+  low: When you ask, you do receive, because you ask[[ with]] wrong motives.
+  act_high: 43.75
+  act_low: 25.75
+  diff: 18.0
+- high: The prosecution must prove beyond a reasonable doubt that you[[ had]] the intent to defraud.
+  low: The registrar must confirm beyond a reasonable doubt that you[[ had]] the intent to defraud.
+  act_high: 12.125
+  act_low: 9.6875
+  diff: 2.4375
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: 9dd7316d441c4c2d601093a9d252ab784c03e59b
+request_commit: d6369adce4d45e28142a90217c42fcc3b0c80299
+gpu: NVIDIA H200
+date: '2026-12-03'
+seconds: 3.2
+atlas_stats:
+  n: 9995501.0
+  mean: 0.013641269877552986
+  std: 0.6047735810279846
+  frac_pos: 0.436983585357666
+  max: 68.0
+  min: -22.875
+  scale_abs_p999: 7.431795597076416
+  pos_q5: 0.12980195879936218
+  pos_q9: 0.5573060512542725
+  pos_q99: 3.307739019393921
+  pos_q999: 10.273508071899414
+  pos_q9999: 23.082414627075195
+  neg_q5: 0.1526137739419937
+  neg_q9: 0.4371444880962372
+  neg_q99: 1.0649856328964233
+  neg_q999: 3.307739019393921
+  neg_q9999: 6.320933818817139
