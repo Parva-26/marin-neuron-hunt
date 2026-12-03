@@ -1,0 +1,234 @@
+request: L38-N6791-001
+type: contrast
+outcome: confirmed
+reason: null
+summary:
+  threshold: 0.9057977795600891
+  pairs_in_predicted_direction: 1.0
+  mean_diff: 2.4630859375
+  mean_diff_needed: 0.45289888978004456
+per_prompt:
+- high: After the meeting, I still don't know[[ what]]
+  low: After the meeting, I finally know[[ what]]
+  act_high: -3.1875
+  act_low: -1.15625
+  diff: 2.03125
+- high: Hours later, she still didn't know[[ what]]
+  low: Hours later, she finally knew[[ what]]
+  act_high: -5.0
+  act_low: -2.015625
+  diff: 2.984375
+- high: We are not sure[[ where]]
+  low: We know exactly[[ where]]
+  act_high: -3.078125
+  act_low: -0.4375
+  diff: 2.640625
+- high: Honestly, we're not certain[[ where]]
+  low: Honestly, we're certain[[ where]]
+  act_high: -6.1875
+  act_low: -2.46875
+  diff: 3.71875
+- high: The coach seems lost about[[ what]]
+  low: The coach seems clear about[[ what]]
+  act_high: -5.125
+  act_low: -1.46875
+  diff: 3.65625
+- high: The manager looks lost about[[ what]]
+  low: The manager looks clear about[[ what]]
+  act_high: -5.65625
+  act_low: -3.03125
+  diff: 2.625
+- high: I have no idea[[ how]]
+  low: I have a clear plan for[[ how]]
+  act_high: -2.671875
+  act_low: -1.109375
+  diff: 1.5625
+- high: She has no clue[[ how]]
+  low: She has a clear idea of[[ how]]
+  act_high: -1.9375
+  act_low: -1.171875
+  diff: 0.765625
+- high: Nobody could figure out[[ what]]
+  low: Everybody could see[[ what]]
+  act_high: -8.4375
+  act_low: -2.140625
+  diff: 6.296875
+- high: None of us could work out[[ what]]
+  low: All of us could see[[ what]]
+  act_high: -7.0625
+  act_low: -1.2578125
+  diff: 5.8046875
+- high: Confused, he kept asking[[ what]]
+  low: Calmly, he kept explaining[[ what]]
+  act_high: -3.5
+  act_low: -1.078125
+  diff: 2.421875
+- high: Puzzled, she kept asking[[ what]]
+  low: Patiently, she kept explaining[[ what]]
+  act_high: -3.453125
+  act_low: -0.9453125
+  diff: 2.5078125
+- high: The police wanted to know[[ what]]
+  low: The police wanted to tell us[[ what]]
+  act_high: -4.3125
+  act_low: -0.50390625
+  diff: 3.80859375
+- high: The reporters wanted to find out[[ what]]
+  low: The reporters wanted to report[[ what]]
+  act_high: -3.609375
+  act_low: -0.08251953125
+  diff: 3.52685546875
+- high: I am at a loss as to[[ what]]
+  low: I am in no doubt as to[[ what]]
+  act_high: -6.4375
+  act_low: -2.234375
+  diff: 4.203125
+- high: We were at a loss as to[[ what]]
+  low: We were in no doubt as to[[ what]]
+  act_high: -8.4375
+  act_low: -2.734375
+  diff: 5.703125
+- high: They were wondering[[ where]]
+  low: They were telling us[[ where]]
+  act_high: -3.625
+  act_low: -0.478515625
+  diff: 3.146484375
+- high: The kids kept wondering[[ where]]
+  low: The kids kept telling us[[ where]]
+  act_high: -2.21875
+  act_low: -0.56640625
+  diff: 1.65234375
+- high: Still unclear on[[ what]]
+  low: Already clear on[[ what]]
+  act_high: -5.96875
+  act_low: -3.578125
+  diff: 2.390625
+- high: It is still unclear[[ what]]
+  low: It is already clear[[ what]]
+  act_high: -2.953125
+  act_low: -0.8125
+  diff: 2.140625
+- high: If you don't know[[ where]]
+  low: If you already know[[ where]]
+  act_high: -2.515625
+  act_low: -0.42578125
+  diff: 2.08984375
+- high: If they don't know[[ where]]
+  low: If they already know[[ where]]
+  act_high: -0.6328125
+  act_low: -0.2431640625
+  diff: 0.3896484375
+- high: Parents often wonder[[ how]]
+  low: Parents often explain[[ how]]
+  act_high: -4.3125
+  act_low: 0.3671875
+  diff: 4.6796875
+- high: Teachers often wonder[[ how]]
+  low: Teachers often explain[[ how]]
+  act_high: -5.53125
+  act_low: 0.625
+  diff: 6.15625
+- high: I don't know[[ what]]
+  low: I don't doubt[[ what]]
+  act_high: -2.1875
+  act_low: -0.33984375
+  diff: 1.84765625
+- high: They don't know[[ what]]
+  low: They don't doubt[[ what]]
+  act_high: -1.6484375
+  act_low: -0.275390625
+  diff: 1.373046875
+- high: She isn't sure[[ where]]
+  low: She isn't confused about[[ where]]
+  act_high: -2.625
+  act_low: -2.4375
+  diff: 0.1875
+- high: He isn't sure[[ where]]
+  low: He isn't confused about[[ where]]
+  act_high: -2.046875
+  act_low: -1.921875
+  diff: 0.125
+- high: We can't figure out[[ how]]
+  low: We can't forget[[ how]]
+  act_high: -3.390625
+  act_low: -0.98046875
+  diff: 2.41015625
+- high: I can't figure out[[ how]]
+  low: I can't forget[[ how]]
+  act_high: -3.234375
+  act_low: -0.0625
+  diff: 3.171875
+- high: He has no idea[[ what]]
+  low: He has no doubt about[[ what]]
+  act_high: -2.203125
+  act_low: -1.828125
+  diff: 0.375
+- high: She has no idea[[ what]]
+  low: She has no doubt about[[ what]]
+  act_high: -2.375
+  act_low: -1.84375
+  diff: 0.53125
+- high: Nobody knows[[ where]]
+  low: Nobody forgets[[ where]]
+  act_high: -1.1328125
+  act_low: -0.494140625
+  diff: 0.638671875
+- high: No one knows[[ where]]
+  low: No one forgets[[ where]]
+  act_high: -1.0078125
+  act_low: -0.61328125
+  diff: 0.39453125
+- high: They didn't understand[[ what]]
+  low: They didn't deny[[ what]]
+  act_high: -1.578125
+  act_low: 0.3515625
+  diff: 1.9296875
+- high: We didn't understand[[ what]]
+  low: We didn't deny[[ what]]
+  act_high: -2.015625
+  act_low: -0.10693359375
+  diff: 1.90869140625
+- high: I'm not certain[[ how]]
+  low: I'm not surprised by[[ how]]
+  act_high: -2.203125
+  act_low: -0.416015625
+  diff: 1.787109375
+- high: He's not certain[[ how]]
+  low: He's not surprised by[[ how]]
+  act_high: -1.1015625
+  act_low: -0.376953125
+  diff: 0.724609375
+- high: You don't know[[ where]]
+  low: You don't question[[ where]]
+  act_high: -2.484375
+  act_low: -0.0908203125
+  diff: 2.3935546875
+- high: We don't know[[ where]]
+  low: We don't question[[ where]]
+  act_high: -2.09375
+  act_low: -0.271484375
+  diff: 1.822265625
+model: marin-community/marin-32b-base@f19b346615212ff9a6d92c10861a9cdb100cbf97
+runner_commit: da0cc54bc9692c4ab0484d15a1c6430a0751dd5f
+request_commit: bbce91f91636614b32020276087bb5c278d10ce6
+gpu: NVIDIA H200
+date: '2026-12-02'
+seconds: 1.7
+atlas_stats:
+  n: 9995501.0
+  mean: 0.00753178633749485
+  std: 0.23298662900924683
+  frac_pos: 0.529259443283081
+  max: 15.125
+  min: -13.125
+  scale_abs_p999: 2.594552755355835
+  pos_q5: 0.07986265420913696
+  pos_q9: 0.2689598798751831
+  pos_q99: 0.8353625535964966
+  pos_q999: 2.392799139022827
+  pos_q9999: 4.958068370819092
+  neg_q5: 0.07365249842405319
+  neg_q9: 0.2689598798751831
+  neg_q99: 0.9057977795600891
+  neg_q999: 2.594552755355835
+  neg_q9999: 4.958068370819092
