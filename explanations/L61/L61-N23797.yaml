@@ -1,0 +1,40 @@
+neuron: L61-N23797
+data: pilot/fineweb-10m-sparse
+label: "word before 'these / those' (pushes 'these')"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before "these" or "those" (". These accreditations", "insights into these
+    techniques", "winners of those titles"), and its output pushes " These", " these", " those" (logit lens
+    top). 98.2% of the side's 168 strong firings are right before "these / those". But most positions
+    before "these / those" do not fire: 10% of the 11,815 before "these" pass the threshold and 1% fire
+    strongly, 7% and 1% of the 6,433 before "those", and none of the 9 in the deep tier pass. Before
+    other words it almost never fires strongly: 0 of 31,493 before "this", 0 of 81,061 before "that", 0 of
+    369,975 before "the", 0 of 11,396 before "them", 1 of 6,987 before "such"; "these / those" themselves
+    never do (0 of 18,260).
+  fires_on: "the token right before 'these' or 'those' (often '.', 'of', 'for', 'all'), in a minority of such positions"
+  not_on: >-
+    positions before 'this' (0 strong of 31,493), 'that' (0 of 81,061), 'the' (0 of 369,975), 'them' (0
+    of 11,396); 'these / those' themselves (0 of 18,260); and most positions before 'these / those' (the
+    deep tier's 9 do not pass the threshold). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: mixed
+  explanation: >-
+    Only 9 strong firings. Six are on "this" before "sort" or "kind" ("held this sort of celebrations",
+    "steer clear of this sort of companies"), which matches the logit lens (it pushes " sort", " kind"),
+    but only 14 of the 366 "this sort / kind / type" pass the threshold and 6 fire strongly, and fewer than
+    1% of the side's 7,056 threshold firings are there; the rest are weak and spread out.
+  fires_on: "strongly but rarely: 'this' before 'sort / kind of'; otherwise weak and scattered"
+  not_on: untested
+  evidence: [0, 1, 2, 3, 4, 6, 10]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side anticipates 'these / those'; the negative side is unclear, so no shared job is claimed.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
