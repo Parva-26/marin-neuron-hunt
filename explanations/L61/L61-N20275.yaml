@@ -1,0 +1,46 @@
+neuron: L61-N20275
+data: pilot/fineweb-10m-sparse
+label: "next number 27–28 (+) vs 29–35 (−)"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before the number 27 or 28 (a space, "-", ":" or "."), as in "October 28",
+    "at 27 years old", "29-28", "00:01:28", and its output pushes "28", "27", "29", "028", "027" (logit
+    lens top). Before "27" 53% of the 838 positions pass the threshold and before "28" 55% of 946, against
+    36% before "26", 18% before "29", 2-6% before 15-25 and 1-6% before 30-44; after a month name, the
+    space before "27 / 28" passes 55% of the time (249) and before 1-26 3% (3,473). The strong cut-off
+    (259) is set by one +864 peak, so there are only 21 strong firings, 90.5% of them before 27 or 28 (or
+    a number token starting with 27 / 28). Only 10.3% of the side's 10,387 threshold firings are before
+    27 / 28.
+  fires_on: "the token right before the number 27 or 28 (often a space after a month name, or '-' / ':' between numbers)"
+  not_on: >-
+    positions before 15-25 (2-6% pass the threshold) and 30-44 (1-6%); less so before 26 (36%) and 29
+    (18%). In the deep tier the one position before 27 / 28 fires ("9.28", +123.8), but of the 5 before
+    29-35, 2 pass the positive threshold ("8/31", "29(1)"). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 16, 17]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a slightly larger number, mostly 29-35 ("the 30-year-old",
+    "04-30-2007", "4:31 PM", "the 33-year-old"). Before "29" 25% of positions pass the negative
+    threshold, "30" 29% (2,885), "31" 33%, "32" 19%, "33" 20%, "34" 14%, "35" 9%, against 3-6% before
+    15-28 and 5-12% before 36-41; after a month name, the space before 29-31 passes 30% of the time (415).
+    82.5% of the side's 126 strong firings are before a number from 29 to 99 or 290 to 999 (46.8% before
+    30-35), but only 31.9% of its 8,529 threshold firings are. The logit lens does not point to numbers.
+  fires_on: "the token right before the number 29-35 (and less often larger numbers)"
+  not_on: >-
+    positions before 15-28 (3-6% pass the negative threshold). In the deep tier, 3 of the 5 positions
+    before 29-35 pass the negative threshold. Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the token before a number and split by its value: the positive side before 27-28,
+  the negative side before 29-35.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
