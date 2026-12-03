@@ -15,11 +15,18 @@ positive:
     are mostly real-world: law (lewd or ill intent, intent to defraud), politics, security (people with bad
     intentions), religion (Herod's intentions) and everyday motive-reading. The same pattern reproduces in the
     independent pilot/fineweb-1m sample (top firings "use it[[ with]] malicious intent", "out of[[ mal]]ice",
-    "Herod[['s]] intention", "you[[ had]] the intent to defraud").
+    "Herod[['s]] intention", "you[[ had]] the intent to defraud"). Contrast test L49-N24410-001 (results PR
+    #285): the runner's verdict is confirmed (21 of 24 pairs higher on the predicted member, mean gap 7.96
+    against 1.65 needed), but by the request's preregistered rules the result is split. Deliberate-vs-accidental
+    pairs pass (9/10, mean gap 5.45); ill-vs-sincere-motive pairs miss by one (7/10), so the intent reading is
+    not yet separated from a response to the words "on purpose" / "deliberately", and verification is set to
+    inconclusive. The slot also fires without bad intent: 14 of the 20 low members (accidental harm, sincere
+    motives) are above pos_q99 (3.31), with a median of 11.1 on the accidental-harm lows, so the side marks the
+    position where an agent's intent or motive is described, and attributed bad intent raises it further.
   fires_on: "words and positions that attribute malicious, deceptive or ulterior intent to someone (malice, nefarious, devious, ulterior, duplicitous, 'with bad intentions', 'had the intent to')"
-  not_on: "untested: predicted quiet on the same frames with benign intent ('with good intentions') and on harm that is accidental rather than deliberate"
+  not_on: "not quiet on benign or accidental versions of the same frame: contrast test L49-N24410-001 shows they fire lower but often above pos_q99; non-firing contexts not established"
   evidence: [0, 1, 2, 3, 4, 6, 7, 8, 11, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 27, 28, 30, 31]
-  verification: untested
+  verification: inconclusive
 negative:
   status: unclear
   cue_type: mixed
@@ -27,7 +34,9 @@ negative:
     Weak (min -22.9 against the + side's max 68; neg_q99 1.06). The strongest - firings are a mix with no
     shared job: a fantasy blurb ("now they are[[ ready]]"), academic-dishonesty policy text ("devices or[[ other]]
     assistance"), public-office ethics ("in order to[[ gain]] financial"), sports and price numbers. Some sit
-    in rule-or-crime text, but so do ordinary numerals, so no pattern is claimed.
+    in rule-or-crime text, but so do ordinary numerals, so no pattern is claimed. In contrast test L49-N24410-001 (results PR
+    #285) the low members stayed positive (median act_low +11.1 in the deliberate-vs-accidental pairs, +4.1
+    in the motive pairs), so the - side did not separate the pairs by the request's rule; it stays unclear.
   fires_on: "weakly, a mix of policy/ethics text, narrative and numerals"
   not_on: "no pattern identified"
   evidence: [0, 4, 5, 7, 9, 13]
