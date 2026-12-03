@@ -1,0 +1,44 @@
+neuron: L61-N20227
+data: pilot/fineweb-10m-sparse
+label: "word before 'them': rare strong +, weak −"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before "them", usually a verb or preposition ("do not accept them", "If I
+    discover them", "free to utilize them", "communicate with them"), and its output pushes " them",
+    "them", " Them" (logit lens top). 98.8% of the side's 160 strong firings are right before "them". But
+    this is rare: 10% of the 11,480 positions before "them" pass the positive threshold and 1% fire
+    strongly, and none of the 15 in the deep tier pass. Before other object words it almost never fires
+    strongly: 0 of 6,434 before "him", 0 of 11,499 before "her", 0 of 51,746 before "it", 0 of 6,992
+    before "us", 0 of 8,940 before "these", 1 of 369,975 before "the"; "them" itself never does.
+  fires_on: "the token right before 'them' (often 'of', 'with', 'for', or a verb), in a small minority of such positions"
+  not_on: >-
+    positions before 'him', 'her', 'it', 'us', 'me', 'you', 'these', 'those' (0 strong each) and 'the' (1
+    of 369,975); 'them' itself (0 strong of 11,396); and most positions before 'them' (the deep tier's 15 do not pass the
+    positive threshold). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires weakly on the same positions: the word right before "them" or a similar object word ("dispose of
+    them", "pay for all of them", "recycle them or donate them", "hiring these people"). 55% of the
+    11,396 positions before "them" pass the negative threshold, against 4% before "these" or "those", 1%
+    before "all" and under 1% before "the", and 7 of the 15 in the deep tier pass. It is a weak side (peak
+    -67.5 against +336) with only 37 strong firings, 83.8% of them before "them", "these", "all",
+    "those", "such", "every" or "him"; the logit lens (" she", " we") does not point to "them".
+  fires_on: "weakly: the token right before 'them', and less often before 'these', 'all', 'those'"
+  not_on: >-
+    positions before 'the' (under 1% pass the negative threshold); otherwise untested.
+  evidence: [0, 1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the word before 'them': most such positions are weakly negative, and a small minority
+  fire strongly positive and push 'them'.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
