@@ -1,0 +1,45 @@
+neuron: L61-N5034
+data: pilot/fineweb-10m-sparse
+label: "word before 'our': − usually, + 'our company'"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before "our" when "our company", "our team" or "our experts" stands in for
+    "we" in reworded web text ("more performance than our company expected", "although our team do not",
+    "Our team are going"); its output pushes " my", " their", " its", " our", " his" (logit lens top). 95.1%
+    of the side's 41 strong firings are right before "our" or "we", but 34 of the 41 come from two
+    documents and all from five. Before "our" followed by company / team / experts / staff and similar it
+    fires strongly 11% of the time (34 of 307); before "our" followed by any other word it never does (0
+    of 15,084), and before "my", "their", "his", "her", "its" or "your" it never passes the threshold.
+  fires_on: "the token right before 'our' in reworded text where 'our company / our team' means 'we'"
+  not_on: >-
+    positions before 'our' followed by other words (0 strong of 15,084), and before 'my', 'their', 'his',
+    'her', 'its', 'your' (none pass the threshold); 'our' itself. The deep tier's 6 positions before 'our'
+    do not pass the positive threshold. Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 16, 17]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before "our" in ordinary text ("went our separate ways", "cleaning out our
+    homes", "put our finger on", "go our own way"). 43% of the 15,397 positions before "our" pass the
+    negative threshold, 76% when "we" comes just before (259 of 341), and 5 of the 6 in the deep tier pass;
+    before "my", "their", "his", "your" or "its" under 1% do, before "the" 1%, before "we" 7% and "us" 8%.
+    65.6% of the side's 270 strong firings are right before "our". It is a broad weak side: only 19.1% of
+    its 34,552 threshold firings are before "our", and only 1% of positions before "our" fire strongly.
+  fires_on: "the token right before 'our', especially after 'we' ('we made our way')"
+  not_on: >-
+    positions before 'my', 'their', 'his', 'your', 'its' (under 1% pass the negative threshold) and 'the'
+    (1%). Otherwise untested.
+  evidence: [0, 2, 4, 6, 8, 9, 10, 12, 15, 18, 19, 21, 23, 24, 25, 26]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the word before 'our': the negative side in ordinary text, the positive side in
+  reworded text where 'our company / our team' replaces 'we'.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
