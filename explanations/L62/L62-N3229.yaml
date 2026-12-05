@@ -1,0 +1,47 @@
+neuron: L62-N3229
+data: pilot/fineweb-10m-sparse
+label: "next number 49–52 (+) vs 41–47 (−)"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a number near 50 (a space, "," or ":"), as in "with a time of 50.47",
+    "finished 4th in 50.18", "499, 501, 500 S.E.", and its output pushes " Fifty", "50", " fifty", "51",
+    "500" (logit lens top). The threshold is passed 40% of the time before "49" (368), 20% before "50"
+    (1,864), 35% before "51", 34% before "52", 23% before "48", 15% before "53", against 0-7% before 40-47
+    and 2-5% before 56-59; before 490-519 22% (1,473). The strong cut-off (269) is set by two peaks
+    (+896, +800) in one document, so there are only 10 strong firings, all before 47-52 or 470-529 (9
+    before 49-51 or 490-519), from five documents. Only 16.1% of the side's 5,753 threshold firings are
+    before 49-51 or 490-519.
+  fires_on: "the token right before a number from about 48 to 55 (or 490-519)"
+  not_on: >-
+    positions before 40-47 (0-7% pass the threshold) and 56-59 (2-5%). In the deep tier 2 of the 11
+    positions before 40-59 / 400-599 pass the threshold: before "515" (+26.4), but also before "43"
+    (+5.2). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a slightly smaller number, mostly 41-47 ("a decade younger than her
+    46 years", "in 48.38 seconds", "Ann Neurol 1999; 46: 6"), and its output pushes "468", "464", "472",
+    "46", "471" (logit lens down). The negative threshold is passed 19% of the time before "41", 23%
+    before "42", 28% before "43", 38% before "44", 26% before "45", 38% before "46", 31% before "47", 18%
+    before "48", 14% before "40", against 0-5% before 49-59; before 450-489 30% (788) and 400-449 9%
+    (1,637). 74.2% of its 31 strong firings are before 44-48 or 440-489 (87.1% before 40-48 or
+    400-489), but only 9.5% of its 8,738 threshold firings are before 44-48 or 440-489.
+  fires_on: "the token right before a number from about 41 to 47 (or 440-489)"
+  not_on: >-
+    positions before 49-59 (0-5% pass the negative threshold). In the deep tier 3 of the 11 positions
+    before 40-59 / 400-599 pass it, all before 42, 442 or 447. Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the token before a number and split by its value: the positive side before about
+  49-52, the negative side before about 41-47.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
