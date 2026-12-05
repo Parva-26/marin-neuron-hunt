@@ -1,0 +1,41 @@
+neuron: L62-N16011
+data: pilot/fineweb-10m-sparse
+label: "word before 'this' (pushes 'this')"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before a lower-case "this" ("attorney is in this article", "proceed to try
+    this", "because of this"), and its output pushes " this", "this", " THIS" (logit lens top). 10 of the
+    side's 11 strong firings and 23.3% of its 7,588 threshold firings are right before "this". But most
+    positions before "this" do not fire: 6% of the 31,493 pass the threshold, and none of the 18 in the
+    deep tier do. Before other words it almost never fires strongly: 0 of 81,061 before "that", 0 of
+    8,940 before "these", 1 of 369,975 before "the", 0 of 51,746 before "it", 0 of 12,140 before a
+    capitalised "This"; "this" itself never does (43,992).
+  fires_on: "the token right before a lower-case 'this', in a minority of such positions"
+  not_on: >-
+    positions before 'that', 'these', 'it', 'a', 'its', a capitalised 'This' (0 strong each) and 'the' (1
+    of 369,975); 'this' itself; and the deep tier's 18 positions before 'this / This' (none pass).
+    Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: mixed
+  explanation: >-
+    A weak side (peak -108.5 against +418). Its 166 strong firings mostly sit before a
+    demonstrative or article (42.2% on sentence-ending punctuation; 74.1% before "This", "this", "The",
+    "the", "That", "These", "Such", "Here", "It"; 40.4% before "this / This"), matching a logit lens that
+    pushes " that", " here", "Such", "These"; but only 2-3% of positions before "this / This" pass the
+    threshold and the cue is loose, so it is left unclear.
+  fires_on: "weakly and loosely: the token before 'This', 'The', 'It' and similar, often a sentence end"
+  not_on: untested
+  evidence: [2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side anticipates a lower-case 'this'; the negative side is unclear, so no shared job is
+  claimed.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
