@@ -1,0 +1,47 @@
+neuron: L62-N8410
+data: pilot/fineweb-10m-sparse
+label: "word before 'with' (pushes 'with')"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before "with" ("save yourself the trouble by working with", "along with",
+    "start dealing with them", "get in touch with"), and its output pushes " with", "with", " With" (logit
+    lens top). 99.8% of the side's 410 strong firings are right before "with", and 73.1% of its 10,801
+    threshold firings. 13% of the 59,176 positions before "with" pass the threshold and 1% fire strongly;
+    the rate depends on the word: "along" 77% (1,027), "together" 74%, "in accordance" 74%, "deal" 34%,
+    "associated" 22%, but "." 4% and "," 7%. Before "without", "by", "to", "for", "in", "on", "from",
+    "together", "along" and "and" it never fires strongly, nor on "with" itself.
+  fires_on: "the token right before 'with', most of all 'along' in 'along with' and 'together' / 'accordance' / 'deal'"
+  not_on: >-
+    positions before 'without', 'by', 'to', 'for', 'in', 'on', 'from', 'together', 'along', 'and' (0 strong
+    each); 'with' itself (0 strong of 59,189). In the deep tier 3 of the 29 positions before 'with' pass
+    the threshold ('come up with', 'Coping with', 'associated with'). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires weakly on the word before "with" or another preposition, mostly in other phrases than the
+    positive side: 10% of the 59,176 positions before "with" pass the negative threshold, with "comes
+    with" 38% (326), "filled with" 31% (271), "you with" 23% and "it with" 21%, but "along with" 1% and
+    "together with" under 1%. 66.8% of the side's 8,591 threshold firings are before "with". It is a weak side
+    (peak -170 against +512): of its 474 strong firings only 31.9% are before "with" and 62.2% before a
+    preposition (with, in, on, along, for, together, without, to, from, by, jointly), as in "provide
+    that stuff residence along with you", "mortgage lien on the property". The logit lens pushes
+    " without", "by".
+  fires_on: "weakly: the token before 'with' in 'comes with', 'filled with', 'you / it with'; strongly but rarely: the token before a preposition"
+  not_on: >-
+    'along with' (1% pass the negative threshold) and 'together with' (under 1%). Otherwise untested; in the
+    deep tier 8 of the 29 positions before 'with' pass the negative threshold.
+  evidence: [0, 1, 2, 3, 6, 7, 8, 9, 10, 11, 13, 15, 19, 21, 24, 26]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the word before 'with': the positive side after 'along', 'together', 'accordance',
+  'deal'; the negative side after 'comes', 'filled', 'you', 'it'.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
