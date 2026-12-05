@@ -1,0 +1,45 @@
+neuron: L61-N10280
+data: pilot/fineweb-10m-sparse
+label: "next number 37–40 (+) vs 41–44 (−)"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a number from 37 to 40 (a space, ";" or ":"), as in "The median age
+    was 40 years", "J Clin Microbiol 2000; 38: 427", "9:39 p.m.", and its output pushes "39", "40", "389",
+    "394", "391" (logit lens top). The threshold is passed 38% of the time before "37" (306), 48% before
+    "38" (304), 52% before "39" (386) and 36% before "40" (1,153), against 11-20% before 32-36, 3-5%
+    before 30-31, 9% before "41" and 0-5% before 42-50; before 380-399 29% (428). The strong cut-off
+    (238) is set by one +792 peak, so there are only 10 strong firings, 70% of them before 38-40 or
+    380-409; only 11.0% of the side's 9,124 threshold firings are there.
+  fires_on: "the token right before a number from about 37 to 40 (or 380-399)"
+  not_on: >-
+    positions before 41-50 (0-9% pass the threshold) and 30-31 (3-5%). In the deep tier 2 of the 4
+    positions before 38-40 pass the threshold (before "39", +424.4, and "40", +19.4), and so does 1 of the
+    3 before 30-37 (before "35", +13.2). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 6, 7, 9, 10, 12, 13, 14, 15, 16, 18, 21]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a slightly larger number, 41-44 ("WU TANG CLAN turns 42 years old",
+    "a reduction of 43%", "Agric. Econ. 2020, 41"), and its output pushes "43", "42", "423", "428", "419"
+    (logit lens down). The negative threshold is passed 17% of the time before "41" (277), 17% before
+    "42", 19% before "43" and 10% before "44", against 0-3% before 30-40 and 0-2% before 45-50; before
+    420-449 15% (655). 73.3% of its 15 strong firings are before 41-44 or 410-449, and 18.0% of its 1,770
+    threshold firings.
+  fires_on: "the token right before a number from 41 to 44 (or 420-449)"
+  not_on: >-
+    positions before 30-40 (0-3% pass the negative threshold) and 45-50 (0-2%). In the deep tier both
+    positions before 41-44 pass it. Otherwise untested.
+  evidence: [1, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 22]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the token before a number and split by its value: the positive side before 37-40,
+  the negative side before 41-44.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
