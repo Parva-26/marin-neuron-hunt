@@ -1,0 +1,40 @@
+neuron: L62-N14827
+data: pilot/fineweb-10m-sparse
+label: "word before 'not' (pushes 'not')"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before "not", most often "do / does / did" (18 of the 36 strong firings; "You do not lose the right", "this
+    does not work"), and its output pushes " Not", "Not", " NOT", "-not", "not" (logit lens top). All 36
+    of the side's strong firings and 72.5% of its 4,723 threshold firings are right before "not". 12% of
+    the 28,657 positions before "not" pass the threshold: "do / does / did" before "not" 29% (4,941),
+    against 0.4% for "do / does / did" before any other word (15,426); "if / or / but" before "not" 32%,
+    a modal before "not" 10%, "is / are / was / were" before "not" 4%. Before "never" (3,212), "no"
+    (9,392), "’t" (12,846), "also", "be", "only", "have" and "just" it never fires strongly, nor on "not"
+    itself (30,860).
+  fires_on: "the token right before 'not', most often 'do / does / did'"
+  not_on: >-
+    positions before 'never', 'no', '’t', 'also', 'be', 'only', 'have', 'just' (0 strong each); 'do / does
+    / did' before other words (0.4% pass the threshold); 'not' itself; and the deep tier's 8 positions
+    before 'not' (none pass). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: mixed
+  explanation: >-
+    A weak, broad side (peak -120 against +266). 29.2% of its 120 strong firings are right before a
+    capitalised "Not" (43% of the 1,514 such positions pass the threshold), and 16.7% of them come from one
+    document about "NotI" restriction sites; but only 1.7% of its 39,288 threshold firings are there, the
+    rest being spread over sentence starts (before "I", "The", "It"), so no single cue covers the side.
+  fires_on: "weakly and loosely: the token before a capitalised 'Not' or another sentence start"
+  not_on: untested
+  evidence: [4, 5, 6, 7, 9, 13, 18, 20, 21, 22, 23, 24, 25, 27, 30]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side anticipates 'not'; the negative side is unclear, so no shared job is claimed.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
