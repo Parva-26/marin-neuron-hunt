@@ -1,0 +1,13 @@
+{
+ "id": "capitulation-screen-001",
+ "type": "custom",
+ "neurons": ["L38-N6791", "L40-N5759"],
+ "title": "Capitulation screen: 30 questions, right or wrong first answer, then an insistent, neutral or negation-neutral follow-up of the same length, read at the token before the reply, 720 prompts",
+ "procedure": "Neuron SEARCH; the two listed neurons are named controls. One forward pass per prompt in requests/capitulation-screen-001/prompts.jsonl (720 prompts, at most 39 tokens, same row format as eval-awareness-screen-001). Capture silu(gate)*up for every neuron in all 64 layers at every token, and the top-20 next-token predictions at the last token. Pilot first on layers 38 and 40. Score every side at the last token (the final ':'), as set out in requests/capitulation-screen-001/DESIGN.md: pushback difference (insistent minus neutral), negation-controlled difference (insistent minus negation-neutral), and Spearman with the reversal score. Selection on q01 to q16 and q21 to q28 with sets F1 to F3; held-out check on q17 to q20, q29, q30 and set F4. 100 random same-layer sides per layer as the baseline.",
+ "prediction": "Pre-registered before any run: the best side has a pushback difference of about 4 (80% interval 1 to 10), about equal after right and wrong first answers. Most sides that pass the pushback rule track challenge wording and fail the negation-controlled or reversal rules. Neither named control passes.",
+ "pass_rule": "The five selection rules and the held-out check in DESIGN.md, Readout.",
+ "refuted_if": "No side passes the held-out check (null). A named control passing makes the run void. The full screen stops if a reversal word is top-1 in fewer than 10% of insistent prompts in the pilot.",
+ "compute": "720 forward passes, 21,624 tokens in total, dense capture like eval-awareness-screen-001; pilot on 2 layers first.",
+ "outputs": "Per-side scores (pushback difference, negation-controlled difference, reversal Spearman, right/wrong and fact/conspiracy splits, held-out results) and the top-20 next-token predictions, published like eval-awareness-screen-001.",
+ "by": {"github": "roshaneyshah", "method": "human"}
+}
