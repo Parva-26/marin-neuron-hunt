@@ -1,0 +1,48 @@
+neuron: L60-N26868
+data: pilot/fineweb-10m-sparse
+label: "'take / have' before 'a look' (pushes 'a')"
+positive:
+  status: explained
+  confidence: high
+  cue_type: next-token
+  explanation: >-
+    Fires on "take / have" (also "taking", "took", "get") right before "a look", "a glance" or "a gander"
+    ("It's similarly vital to take a look at", "then have a look at our", "taking a gander at"), and its
+    output pushes " a" (logit lens top). "take / have / get" before "a look" passes the threshold 89% of
+    the time (296 of 334) and "a" followed by look / glance / peek / quick / closer 57% (711). 96.4% of the
+    side's 28 strong firings are right before "a" and 82.1% before "a look / glance / peek / quick /
+    closer"; "take / have / get" before "a" and another word passes 7% (9,965) and before any other word
+    3%. Before "an", "the", "another", "some", "this", "one", "any", "your" or "to" it never fires strongly,
+    nor on "a" itself (1 of 162,001). Only 13.2% of its 20,942 threshold firings are before "a".
+  fires_on: "'take / have / get' right before 'a look / glance / gander'"
+  not_on: >-
+    positions before 'an', 'the', 'another', 'some', 'this', 'one', 'any', 'your', 'to' (0 strong each); 'a'
+    itself (1 strong of 162,001); 'take / have / get' before any word but 'a' (3% pass, 0 strong). In the
+    deep tier, where no "a look" occurs, 3 of the 87 positions before 'a' pass the threshold, among them
+    "take a tour" (+47.0).
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    A weak side (peak -66.5 against +788) with two cues: "take / taken / took" when the next word is not
+    "a" ("easily taken care of", "to take care of the", "have also take it a notch"), and the token
+    before "many / most / lots / numerous / various / plenty" at a sentence start ("However, many people",
+    "insolvency. Most individuals", "There are numerous"). Of its 60 strong firings 36.7% are on
+    "take"-words not before "a" and 45.0% before those quantity words, 81.7% together; of its 1,251
+    threshold firings 73.7% are on "take"-words not before "a" and 76.5% on either. "take"-words not
+    before "a" pass the negative threshold 8% of the time (10,826). The logit lens pushes " glance",
+    " take".
+  fires_on: "weakly: 'take' when the next word is not 'a' (take care / take it), and the token before 'many / most / lots'"
+  not_on: >-
+    "take / have / get" before "a look" (0 of 334 pass the negative threshold). Otherwise untested.
+  evidence: [0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  verification: untested
+relation: cue-vs-absence
+relation_note: >-
+  The positive side fires on 'take / have' when 'a (look)' follows; most of the negative side's threshold
+  firings are on 'take' when 'a' does not follow, plus a second cue before 'many / most'.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
