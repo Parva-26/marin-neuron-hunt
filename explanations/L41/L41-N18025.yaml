@@ -1,0 +1,45 @@
+neuron: L41-N18025
+data: pilot/fineweb-10m-sparse
+label: "Pin subword and conditional cues"
+positive:
+  status: explained
+  confidence: high
+  cue_type: subword
+  explanation: >-
+    All 32 strongest positive exemplars, across 32 documents, fire on a case
+    or spacing variant of "pin". The token occurs in unrelated words and names
+    such as pinball, pinched, Pinocchio, and Pinchot.
+  fires_on: >-
+    " pin", " Pin", and "Pin" across word stems, names, and standalone uses.
+  not_on: >-
+    Non-firing contexts are untested. No other token appears among the top 32
+    positive exemplars.
+  evidence: [1311055, 111752, 4992978, 1894142, 1510847, 9289086, 4347262]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: grammar
+  explanation: >-
+    The strongest negative exemplars include " if" or " If" introducing
+    conditions in 7 of 32 rows across six documents, and variants of "or"
+    introducing alternatives in another 5 of 32 rows. The remaining hits are
+    mixed. Among 3,146 negative exemplars for the other 99 neurons in the same
+    consecutive layer-41 scan, only three are "if" after normalizing case and
+    whitespace.
+  fires_on: >-
+    Conditional "if", as in "is highest if the mother becomes infected" and
+    "meaning if the borrower defaults", plus some uses of "or" that introduce
+    alternatives.
+  not_on: >-
+    Non-firing contexts are untested. The exemplar sample leaves open whether
+    the same " if" token fires negatively in embedded questions such as
+    "I wonder if".
+  evidence: [771912, 6751501, 1845596, 8813094, 1845569, 2541910, 4568011, 4945646, 5675160, 6684968, 7959131, 6737942]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side has a consistent subword cue, and the negative side shows
+  a tentative grammatical pattern on different tokens.
+by:
+  - {github: DragonNebula2004, method: agent, model: "Codex (GPT-6)"}
