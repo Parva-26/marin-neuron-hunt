@@ -1,0 +1,49 @@
+neuron: L60-N27054
+data: pilot/fineweb-10m-sparse
+label: "word before '(just / soon) after' (pushes 'after')"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word before "after", or before the adverb in "just / soon / immediately / right after"
+    and before "following" ("elimination of any debris just after an accident", "the debts even after
+    this method", "Call us even soon after your situation", "Qing Dynasty rule following"), and its output
+    pushes " after", "after", " AFTER", " After" (logit lens top). 82.4% of the side's 17 strong firings
+    are in that pattern, all 17 are before an "after"-type word (after, once, just, immediately,
+    following, soon, right), and 9 sit two tokens before "after" (with "just / soon /
+    immediately / shortly / right" between). But it rarely fires there: 5% of the
+    8,395 positions before "after / afterwards" pass the threshold, and 15 of the 247 before "just / soon
+    / immediately / shortly / right" + "after"; only 5.0% of its 11,297 threshold firings are in the
+    pattern. The strong firings come from 9 documents, 8 of them from two near-duplicate spun texts.
+  fires_on: "the token before 'after' or before 'just / soon / immediately' + 'after', in a small share of such positions"
+  not_on: >-
+    positions before 'before', 'until', 'when', 'during', 'since', 'upon', 'while' (0 strong each);
+    'after' itself (0 strong of 8,187). The deep tier's 4 positions before 'after' do not pass the
+    threshold. Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    A weaker side (peak -149 against +716) on the word before a sequencing "after / then / afterwards"
+    ("contact them and after that begin", "these firms market and afterwards you", "investments and then
+    offers", "give them boost at that point"), matching a logit lens that pushes "Later", " later",
+    " Afterwards". 13% of the 8,395 positions before "after / afterwards" pass the negative threshold (21%
+    before "after that / after all"), and so do 36% of the 454 adverbs ("just", "soon", "even",
+    "immediately" and similar) that sit right before "after". 50.0% of its 46 strong firings are before "after", "then", "afterwards", "later", "once",
+    "upon" or "at that", but only 15.5% of its 7,133 threshold firings.
+  fires_on: "weakly: the word before 'after that', 'then', 'afterwards', 'once'"
+  not_on: >-
+    In the deep tier 1 of the 4 positions before 'after' passes the negative threshold ("hurried after his
+    brother", -12.9). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 10, 11, 13, 16, 19, 20]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit before 'after': the positive side before '(just / soon) after' a time point, the negative
+  side before a sequencing 'and after that / then / afterwards'.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
