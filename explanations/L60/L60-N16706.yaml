@@ -1,0 +1,46 @@
+neuron: L60-N16706
+data: pilot/fineweb-10m-sparse
+label: "subject before 'will' (pushes 'will')"
+positive:
+  status: explained
+  confidence: high
+  cue_type: next-token
+  explanation: >-
+    Fires on the subject right before "will" ("actions you will certainly require", "It will cost you",
+    "strategies that will boost", "Sometimes they won't"), and its output pushes " Will", " WI", "wil"
+    (logit lens top). 47% of the 23,076 positions before "will" pass the threshold (a pronoun before
+    "will" 50% of 6,540, against 1% for a pronoun before any other word), "'ll" 17%, "won" 7%, "shall" 4%;
+    before "would", "can", "may", "might", "should", "must" or "could" only 2-4%. 92.6% of the side's 460
+    strong firings and 55.4% of its 21,174 threshold firings are before "will / won / 'll / shall". It
+    never fires on "will" itself, and in the deep tier 6 of the 7 positions before "will" pass.
+  fires_on: "the token right before 'will' (most often 'you', 'that', 'it', 'I', 'they', 'we')"
+  not_on: >-
+    positions before 'would', 'can', 'may', 'might', 'should', 'must', 'could' (2-4% pass), 'are', 'have',
+    'need' (0-1%); 'will' itself (no stored firing of 23,076). In the deep tier 6 of 7 positions before
+    'will' pass the threshold (the one that does not is in `stage-a-100k`).
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: lexical
+  explanation: >-
+    A weak, rare side (peak -146 against +748) on "you / You" before a verb or modal ("pay up you may
+    realize", "All you might want", "You may feel", "you should alleviate"). All 32 of the side's top
+    exemplars are on "you / You" (next word: "may" 5, "will" 5, "might" 3, "have" 3, "'ll" 3, "should" 3,
+    "need" 3, others), and so are 88.5% of the 26 negative firings the sparse tier stores. That tier stores
+    few of them: this neuron's large scale ranks its negative acts low, so 28 of the 32 negative exemplars
+    fall below the top-64 cut-off. In the deep tier 1 of the 26 positions on "you" passes the negative
+    threshold, so it fires on only a small share of them. The logit lens pushes "ll", " would", " is".
+  fires_on: "weakly and rarely: 'you / You' before a verb or modal (may, might, should, 'll, will)"
+  not_on: >-
+    In the deep tier 25 of the 26 positions on 'you / You' do not pass the negative threshold. Otherwise
+    untested.
+  evidence: [0, 1, 6, 22]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the subject before a verb: the positive side on any subject before 'will', the
+  negative side, weakly, on 'you' before 'may / might / should' and other verbs.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
