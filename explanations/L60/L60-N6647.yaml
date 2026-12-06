@@ -1,0 +1,48 @@
+neuron: L60-N6647
+data: pilot/fineweb-10m-sparse
+label: "next number 57–65 (+) vs 66–79 (−)"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a number near 60 (a space, "£", "(", "–"), as in "the 60th
+    anniversary", "uses up to 60% less", "Canadian Journal of Psychiatry, 61(5)", "Application Ser. No.
+    60/782", and its output pushes " sixty", "60", "61", "62", "59" (logit lens top). The threshold is
+    passed 33% of the time before "57", 38% before "58", 42% before "59", 58% before "60" (985), 51%
+    before "61", 54% before "62", 43% before "63", 41% before "64", 27% before "65", against 3-6% before
+    50-54 and 1-15% before 66-84; before 590-619 27%, before "196" followed by "0" (1960s) 49% (187),
+    before " sixty" 29%. It also fires on "No" before "." in patent numbers ("Application No. 60/..."; 9%
+    of 725 pass, 10 strong). 54.9% of its 51 strong firings are before 57-65 or 570-659 and 82.4% with
+    "196" and "No ." added; only 15.7% of its 12,970 threshold firings are.
+  fires_on: "the token right before a number from about 57 to 65 (also 590-619, '196' in 1960s years)"
+  not_on: >-
+    positions before 50-54 (3-6% pass the threshold) and 69-84 (1-9%). In the deep tier the one position
+    before 58-62 passes (+58.3, before "62"), and the 2 before 68-79 also pass, weakly (+17.5, +18.1).
+    Otherwise untested.
+  evidence: [0, 1, 3, 4, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 17, 18]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a somewhat larger number, mostly 66-79, often a journal volume or
+    year ("Cambridge University Press, vol. 71(01)", "Journal of the American College of Cardiology 77",
+    "Netherlands J Med. 2011; 69(9)"). The negative threshold is passed 14% of the time before "66", 17%
+    before "67", 22% before "68", 27% before "69", 10% before "70", 15% before "71", 13-20% before 72-74
+    and 77, 6-15% before 75-76 and 78-79, against 0-6% before 50-65. 50.0% of its 26 strong firings and
+    17.7% of its 3,268 threshold firings are before 66-79 or 660-799. The logit lens down list is not
+    numbers (" Hal", " hal", " delegate").
+  fires_on: "the token right before a number from about 66 to 79"
+  not_on: >-
+    positions before 50-65 (0-6% pass the negative threshold). In the deep tier neither of the 2 positions
+    before 68-79 passes it. Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 9, 10, 14, 18, 19, 26, 27, 28, 30, 31]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the token before a number and split by its value: the positive side before about
+  57-65, the negative side before about 66-79.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
