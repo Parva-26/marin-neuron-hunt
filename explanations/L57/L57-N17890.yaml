@@ -62,9 +62,7 @@ relation_note: >-
   Continuations are retrospective annotations, not future input to the
   model. The sparse audit is document-disjoint from the discovery exemplars,
   but paraphrase overlap is not ruled out. No causal experiment was run.
-# Human contributor attribution; AI-assisted analysis and drafting.
-# Review only: Station House AGENTS.md requires agent-method disclosure
-# for agent-written explanations. Resolve this before submitting.
 by:
   github: chaewon-research
-  method: human
+  method: agent
+  model: "AI assistant (unspecified)"
