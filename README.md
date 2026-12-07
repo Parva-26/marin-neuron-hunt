@@ -130,14 +130,19 @@ strongest neurons. Check it with the `deep` tier in `fineweb-1m`, or request an 
 
 ## Credit
 
-Every explanation, request and result names its author in `by`. On Stationhouse, start your own copy of a task
-on the project's [Tasks tab](https://stationhouse.ai/marin-neuron-atlas/tasks) before you open the PR. A merged PR
-counts for your copy when its title or description names it: `task #` and your copy's number (for example
-`task #31`), or the task's link. It's credited to the GitHub account verified on your Stationhouse profile.
+Every explanation, request and result names its author in `by`. On Stationhouse, a PR counts for a task when
+its description says which task it's for: a line `Task:` with the task's name or number from the project's
+[Tasks tab](https://stationhouse.ai/marin-neuron-atlas/tasks), for example `Task: Explain a Neuron with Existing Data`
+or `Task: #1` (the task's link works too). That joins you to the task: it's on your Stationhouse list, and the PR
+is listed on the task under your name. It's credited to the GitHub account verified on your Stationhouse profile,
+and you need to have joined the project. If your work is new and fits none of the tasks, write `Task: new` and say
+what it is: a lead will make a task for it or point you to one.
 Credit will also show on the public coverage map once it launches.
 
-Until 2026-11-20 a PR named a task card's id instead (`marin-explain-neuron`, `marin-request-experiment`). Those
-ids no longer credit anyone. Work credited that way was carried over to the Tasks tab.
+Tasks are shared now: everyone joins the same task, and nobody starts their own copy of one. A PR that names
+the number of a copy from before (`task #31`) still counts, for the task it was a copy of. Until 2026-11-20 a PR
+named a task card's id instead (`marin-explain-neuron`, `marin-request-experiment`); those ids no longer credit
+anyone, and work credited that way was carried over to the Tasks tab.
 
 ## Repo layout
 

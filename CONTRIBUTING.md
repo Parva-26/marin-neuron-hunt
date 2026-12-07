@@ -93,8 +93,9 @@ naming any rule that failed.
 
 1. **Finished wizard session.** All three Experimentation Wizard rounds answered, the session finalized,
    and the design in the PR still matches the finalized one (the `Design-Session:` line).
-2. **Linked task you own.** The PR body names an open Station House task on this project (`task:<id>` or
-   `task #N`), and you are an owner of that task.
+2. **Linked task.** The PR body says which open Station House task on this project it's for
+   (`Task: <its name or number>`, or its link), and you are on that task. Naming it in your PR joins you to it,
+   once you've joined the project.
 3. **A set template.** The PR changes only `requests/<id>.yaml` files, and every one is an
    `activation-test`, `contrast`, `steering` or `ablation`. `custom` never auto-runs.
 4. **Under $10.** Each request's estimate, and the PR's total, is under $10. The estimate uses the same
