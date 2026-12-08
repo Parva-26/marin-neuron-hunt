@@ -46,7 +46,7 @@ jobs:
           python-version: "3.12"
       - run: pip install "torch==2.11.*" --index-url https://download.pytorch.org/whl/cpu
       - run: pip install "transformers==5.10.2" pyyaml jsonschema pyarrow numpy
-      - run: python -m unittest runner/test_runner.py
+      - run: python -m unittest runner/test_runner.py runner/test_pages.py
 
   # Fails a PR that changes the explanation of a neuron someone else holds on Station House.
   claims:
