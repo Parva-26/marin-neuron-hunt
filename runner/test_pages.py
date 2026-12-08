@@ -123,10 +123,13 @@ class TestPublish(unittest.TestCase):
         self.assertIn("<h1>L1-N2+", fake.uploaded)
 
     def test_a_rerun_updates_the_same_space_and_makes_it_public_again(self):
-        fake = FakeSpacesheep(existing={"id": "uuid-old", "url": "https://spacesheep.dev/@lab/marin-hunt-l1-n2-001"})
+        fake = FakeSpacesheep(existing={"id": "uuid-old", "url": "https://spacesheep.dev/@lab/marin-hunt-l1-n2-001",
+                                        "head": {"id": "v7"}})
         out = pages.publish_record(rec(), client=spacesheep.Client("ss_x", opener=fake))
         self.assertEqual((out["space_id"], out["created"]), ("uuid-old", False))
         self.assertEqual([c[0] for c in fake.calls], ["get_space", "create_upload", "create_version", "update_space"])
+        # The live version is named as the parent: without it spacesheep refuses a page another key published.
+        self.assertEqual(fake.calls[2][1]["parent"], "v7")
         self.assertEqual(fake.calls[3][1], dict(space_id="uuid-old", title="L1-N2 activation test: confirmed",
                                                 description=pages.subheading(rec()), visibility="public"))
 
