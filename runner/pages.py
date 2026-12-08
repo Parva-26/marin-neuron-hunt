@@ -2,6 +2,7 @@
 
 A result record is rendered as one self-contained HTML page (no scripts, no outside files), chart first, and
 published on spacesheep.dev at marin-hunt-<request id>, open to anyone. A rerun updates the same page.
+Its title says what the experiment found in plain words (titles.yaml).
 
     python -m runner.pages results/L6-N9321-007.yaml [...]        # publish pages for results already written
     python -m runner.pages results/L6-N9321-007.yaml --html out/  # only write the HTML, publish nothing
@@ -45,6 +46,7 @@ main{max-width:1040px;margin:0 auto;padding:22px 20px 56px}
 .k,th,.tile span{font:500 12px/16px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 h1{font:700 clamp(24px,3.4vw,34px)/1.1 system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:6px 0 0}
 h2{font:600 18px/1.3 system-ui,sans-serif;color:var(--ink);margin:30px 0 10px}
+.tech{margin:6px 0 0;font:500 14px/1.4 ui-monospace,monospace;color:var(--mu)}
 .hyp{margin:0 0 12px;max-width:78ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .v{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:1px 9px;font-weight:600}
 .confirmed{color:var(--go)}.refuted{color:var(--stop)}.inconclusive{color:var(--wait)}
@@ -68,9 +70,47 @@ def neuron_of(rec, request=None):
     return (request or {}).get("neuron") or rec["request"].rsplit("-", 1)[0]
 
 
-def title(rec, request=None):
+def technical(rec, request=None):
+    """The result by its ids: "L49-N24410+ contrast test"."""
     side = (request or {}).get("side") or ""
-    return f"{neuron_of(rec, request)}{side} {TYPE_LABEL.get(rec['type'], 'experiment')}: {rec['outcome']}"
+    return f"{neuron_of(rec, request)}{side} {TYPE_LABEL.get(rec['type'], 'experiment')}"
+
+
+_TITLES = None
+
+
+def written_title(request_id):
+    """The plain-language title written for this result in titles.yaml, or None."""
+    global _TITLES
+    if _TITLES is None:
+        path = ROOT / "titles.yaml"
+        _TITLES = (yaml.safe_load(path.read_text()) or {}) if path.exists() else {}
+    return _TITLES.get(request_id)
+
+
+def label_of(neuron):
+    """The neuron's label from its explanation ("attributing malicious or hidden intent"), or ""."""
+    path = ROOT / "explanations" / neuron.split("-")[0] / f"{neuron}.yaml"
+    if not path.exists():
+        return ""
+    label = str((yaml.safe_load(path.read_text()) or {}).get("label") or "")
+    return re.sub(r"\s*\([+-]\)\s*$", "", label).strip()
+
+
+def title(rec, request=None):
+    """What the experiment found, in plain words: the title written in titles.yaml, else one made from
+    the neuron's label, else the result by its ids."""
+    plain = written_title(rec["request"])
+    if plain:
+        return " ".join(str(plain).split())
+    neuron = neuron_of(rec, request)
+    layer = re.match(r"L(\d+)-N\d+$", neuron)
+    if layer:
+        label = label_of(neuron)
+        if label:
+            return f"Layer {layer.group(1)} neuron: {label} ({rec['outcome']})"
+        return f"Layer {layer.group(1)} neuron {TYPE_LABEL.get(rec['type'], 'experiment')}: {rec['outcome']}"
+    return f"{technical(rec, request)}: {rec['outcome']}"
 
 
 def finding(rec):
@@ -238,8 +278,8 @@ def render(rec, request=None):
 <title>{name}</title><meta name="description" content="{html.escape(subheading(rec, request))}"><style>{CSS}</style></head>
 <body><main>
 <div class="k">Marin Neuron Hunt · {html.escape(rid)} · {html.escape(str(rec.get("date", "")))}</div>
-<h1>{html.escape(neuron_of(rec, request))}{html.escape(str(request.get("side") or ""))}: {html.escape(TYPE_LABEL.get(rec["type"], "experiment"))}
-<span class="v {html.escape(rec["outcome"])}">{html.escape(rec["outcome"])}</span></h1>
+<h1>{name}</h1>
+<p class="tech">{html.escape(technical(rec, request))} <span class="v {html.escape(rec["outcome"])}">{html.escape(rec["outcome"])}</span></p>
 {f"<figure>{svg}<figcaption>{caption}</figcaption></figure>" if svg else ""}
 {f'<p class="hyp"><b>{html.escape(found)}</b></p>' if found else ""}
 {f'<p class="hyp">{html.escape(hyp)}</p>' if hyp else ""}
