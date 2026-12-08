@@ -150,6 +150,12 @@ commits only `results/<request id>.yaml`. The runner then comments on the PR tha
 the explanation PR, if that's a different one), linking the results PR. A rerun of the same request replaces
 its file in a new results PR.
 
+**Every result gets a public page.** The runner renders each result as one page, chart first, and publishes it
+on spacesheep.dev at `marin-hunt-<request id>`, open to anyone. The link is in the results file (`public_page`),
+in the results PR and in the comments. A rerun updates the same page. A run without the publishing key, or one
+where spacesheep fails, still writes its result, with no page. `python -m runner.pages results/<id>.yaml`
+publishes the page of a result that has none.
+
 **Requests merge before they run.** A request runs only once it is on `main`. If the explanation in the same
 PR isn't ready yet, a maintainer can merge the request files in a PR of their own, keeping the author's
 credit, so the experiment doesn't wait on the explanation review.

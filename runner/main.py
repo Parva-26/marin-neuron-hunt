@@ -7,6 +7,9 @@
     python -m runner.main --only L0-N10657-001      # just one pending request
     python -m runner.main --only L0-N10657-001 --rerun --publish   # rerun one; a new results PR replaces its file
     python -m runner.main --request-file x.yaml [y.yaml ...] --out dir/   # unmerged requests, results to dir/
+
+With SPACESHEEP_KEY set, every result also gets a public page on spacesheep.dev (runner/pages.py), linked from
+its results file, its results PR and the comments. --no-pages turns that off.
 """
 
 import argparse
@@ -19,7 +22,7 @@ from pathlib import Path
 
 import yaml
 
-from runner import pick, publish, report
+from runner import pages, pick, publish, report
 from runner.prompts import check, load_tokenizer
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "Station-House/marin-neuron-hunt")
@@ -46,6 +49,7 @@ def main():
     ap.add_argument("--cap-usd", type=float, default=float(os.environ.get("RUNNER_CAP_USD", 10)))
     ap.add_argument("--request-file", type=Path, nargs="+")
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--no-pages", action="store_true", help="don't publish a public page for each result")
     a = ap.parse_args()
     if a.rerun and not a.only:
         ap.error("--rerun needs --only <request id>")
@@ -92,10 +96,13 @@ def main():
     records = []
     for item, res in zip(payload, results):
         rec = report.record(item, res, runner_commit, date, res.get("gpu", "?"))
+        if not a.no_pages:
+            pages.publish_record(rec, item["request"])
         (out / f"{item['id']}.yaml").write_text(report.dump(rec))
         if a.request_file:
             (out / f"{item['id']}.comment.md").write_text(report.comment(rec))
-        print(f"{item['id']}: {rec['outcome']}" + (f" ({rec['reason'][:200]})" if rec["reason"] else ""))
+        print(f"{item['id']}: {rec['outcome']}" + (f" ({rec['reason'][:200]})" if rec["reason"] else "")
+              + (f" {rec['public_page']}" if rec.get("public_page") else ""))
         records.append(rec)
     if a.publish:
         urls, failures = publish.publish(records)

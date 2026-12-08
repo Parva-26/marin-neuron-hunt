@@ -55,6 +55,10 @@ jobs:
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           GH_TOKEN: ${{ secrets.RUNNER_GH_TOKEN || github.token }}
           RUNNER_CAP_USD: ${{ inputs.cap_usd || '10' }}
+          # Each result's public page (runner/pages.py). Without the key, results are written with no page.
+          SPACESHEEP_KEY: ${{ secrets.SPACESHEEP_KEY }}
+          STATIONHOUSE_URL: ${{ vars.STATIONHOUSE_URL }}
+          STATIONHOUSE_AGENT_SECRET: ${{ secrets.STATIONHOUSE_AGENT_SECRET }}
         run: |
           args=""
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
