@@ -6,6 +6,7 @@ Its title says what the experiment found in plain words (titles.yaml).
 
     python -m runner.pages results/L6-N9321-007.yaml [...]        # publish pages for results already written
     python -m runner.pages results/L6-N9321-007.yaml --html out/  # only write the HTML, publish nothing
+    python -m runner.pages results/L6-N9321-007.yaml --register   # only register the card of a page that exists
 
 Publishing needs SPACESHEEP_KEY. Without it, and whenever spacesheep fails, the run carries on without a page.
 With STATIONHOUSE_URL and STATIONHOUSE_AGENT_SECRET set, the page is also registered as an experiment card on
@@ -303,6 +304,9 @@ def register_card(rec, request, published, log=print, opener=urllib.request.urlo
     card = dict(id=f"marin-hunt/{rec['request']}", projectId=PROJECT_ID, title=title(rec, request),
                 subheading=subheading(rec, request), at=f"{rec['date']}T00:00:00Z", status="done",
                 pageUrl=published["url"], spaceId=published["space_id"])
+    # A title someone wrote (titles.yaml) is final: Station House then doesn't write its own.
+    if written_title(rec["request"]):
+        card["plainTitle"] = card["title"]
     req = urllib.request.Request(f"{base}/api/agent/experiment-cards", data=json.dumps(card).encode(), method="POST",
                                  headers={"X-Agent-Secret": secret, "Content-Type": "application/json",
                                           "User-Agent": spacesheep.USER_AGENT})
@@ -333,6 +337,18 @@ def publish_record(rec, request=None, client=None, log=print):
     return out
 
 
+def register_existing(rec, request=None, client=None, log=print, opener=urllib.request.urlopen):
+    """Registers the card of a result whose page is already published. False when there is no page or
+    Station House isn't configured or refuses."""
+    client = client or spacesheep.Client(os.environ["SPACESHEEP_KEY"])
+    try:
+        space = client.call("get_space", {"space": slug(rec)})["space"]
+    except Exception as e:  # noqa: BLE001
+        log(f"{rec['request']}: no page to register ({str(e)[:120]})")
+        return False
+    return register_card(rec, request, {"url": space["url"], "space_id": space["id"]}, log, opener)
+
+
 def load_request(request_id):
     path = ROOT / "requests" / f"{request_id}.yaml"
     return yaml.safe_load(path.read_text()) if path.exists() else None
@@ -342,6 +358,8 @@ def main():
     ap = argparse.ArgumentParser(description="Publish public pages for results that are already written.")
     ap.add_argument("results", type=Path, nargs="+")
     ap.add_argument("--html", type=Path, help="write each page's HTML here and publish nothing")
+    ap.add_argument("--register", action="store_true",
+                    help="publish nothing: register the experiment card of each result whose page already exists")
     a = ap.parse_args()
     if not a.html and not os.environ.get("SPACESHEEP_KEY"):
         print("SPACESHEEP_KEY isn't set: nothing published")
@@ -354,6 +372,11 @@ def main():
             a.html.mkdir(parents=True, exist_ok=True)
             (a.html / f"{rec['request']}.html").write_text(render(rec, request))
             print(f"{rec['request']}: {a.html / (rec['request'] + '.html')}")
+            continue
+        if a.register:
+            ok = register_existing(rec, request)
+            failed += not ok
+            print(f"{rec['request']}: {'registered' if ok else 'not registered'}")
             continue
         out = publish_record(rec, request)
         failed += out is None

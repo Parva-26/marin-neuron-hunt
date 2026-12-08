@@ -181,6 +181,26 @@ class TestPublish(unittest.TestCase):
                                     pageUrl=published["url"], spaceId="uuid-new"))
 
 
+    def test_a_written_title_is_sent_as_final_and_an_existing_page_can_be_registered_alone(self):
+        sent = []
+
+        def station_house(req, timeout=None):
+            sent.append(json.loads(req.data))
+            return Response()
+
+        fake = FakeSpacesheep(existing={"id": "uuid-old", "url": "https://spacesheep.dev/@lab/marin-hunt-l49-n24410-001"})
+        r = rec(request="L49-N24410-001", type="contrast")
+        with mock.patch.dict(os.environ, {"STATIONHOUSE_URL": "https://sh.test", "STATIONHOUSE_AGENT_SECRET": "s"}, clear=True):
+            self.assertTrue(pages.register_existing(r, client=spacesheep.Client("ss_x", opener=fake), opener=station_house))
+        (card,) = sent
+        self.assertEqual(card["plainTitle"], "Accident vs purpose neuron found in layer 49")
+        self.assertEqual((card["pageUrl"], card["spaceId"]), ("https://spacesheep.dev/@lab/marin-hunt-l49-n24410-001", "uuid-old"))
+        # Nothing was published: only the page lookup reached spacesheep.
+        self.assertEqual([c[0] for c in fake.calls], ["get_space"])
+        # A result with no page is not registered.
+        self.assertFalse(pages.register_existing(rec(), client=spacesheep.Client("ss_x", opener=FakeSpacesheep()), log=lambda m: None))
+
+
 class TestRecord(unittest.TestCase):
     def test_the_comment_and_the_results_file_carry_the_link(self):
         r = rec(public_page="https://spacesheep.dev/@lab/marin-hunt-l1-n2-001")
