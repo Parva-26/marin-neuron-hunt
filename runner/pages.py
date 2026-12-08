@@ -41,19 +41,19 @@ CSS = """
 @media(prefers-color-scheme:dark){:root{--bg:#111614;--sf:#19201d;--ink:#efe9dc;--ink2:#cfc9bb;--mu:#9da59d;
 --line:#2d3833;--accent:#9cc477;--go:#8cc068;--stop:#f07a5f;--wait:#e0a35c;--mark:#22301a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.55 system-ui,sans-serif}
-main{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+main{max-width:1040px;margin:0 auto;padding:22px 20px 56px}
 .k,th,.tile span{font:500 12px/16px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-h1{font:700 clamp(26px,4vw,38px)/1.1 system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:8px 0 10px}
+h1{font:700 clamp(24px,3.4vw,34px)/1.1 system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:6px 0 0}
 h2{font:600 18px/1.3 system-ui,sans-serif;color:var(--ink);margin:30px 0 10px}
 .hyp{margin:0 0 12px;max-width:78ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .v{display:inline-block;border:1px solid currentColor;border-radius:3px;padding:1px 9px;font-weight:600}
 .confirmed{color:var(--go)}.refuted{color:var(--stop)}.inconclusive{color:var(--wait)}
-figure{margin:16px 0 0;background:var(--sf);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure{margin:12px 0 14px;background:var(--sf);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
 figure svg{display:block;width:100%;height:auto}figcaption{font-size:13px;color:var(--mu);margin-top:6px}
-.ax{stroke:var(--line);stroke-width:1}.thr{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 5}
-.dot{fill:var(--accent);fill-opacity:.8}.ring{fill:var(--sf);stroke:var(--mu);stroke-width:2}
-.bar{fill:var(--mu);fill-opacity:.45}.link{stroke:var(--accent);stroke-width:3;stroke-opacity:.6}
-.hit{stroke:var(--accent);stroke-width:3}svg text{fill:var(--mu);font:13px ui-monospace,monospace}
+.ax{stroke:var(--mu);stroke-width:2}.thr{stroke:var(--ink);stroke-width:3;stroke-dasharray:10 8}
+.dot{fill:var(--accent);fill-opacity:.85}.ring{fill:var(--sf);stroke:var(--mu);stroke-width:3}
+.bar{fill:var(--mu);fill-opacity:.5}.link{stroke:var(--accent);stroke-opacity:.6}
+.hit{stroke:var(--accent);stroke-width:6}svg text{fill:var(--mu);font:22px ui-monospace,monospace}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:14px}
 .tile{background:var(--sf);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
 .tile b{display:block;font:600 22px/1.3 system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
@@ -106,63 +106,74 @@ def marked(text):
     return MARKED.sub(lambda m: f"<mark>{m.group(1)}</mark>", html.escape(str(text)))
 
 
-def _scale(values, width, pad=150, right=30):
+# Every chart is drawn on the same 1000 x 420 canvas with large marks, so it fills the page's first
+# screen and still reads when that screen is shown small, as a card's cover.
+W, H = 1000, 420
+LEFT, RIGHT, TOP, BASE = 200, 40, 34, 356
+
+
+def _scale(values):
     lo, hi = min(0.0, min(values)), max(values)
     hi = hi if hi > lo else lo + 1.0
     span = (hi - lo) * 1.06
-    return lambda v: pad + (v - lo) / span * (width - pad - right), lo, lo + span
+    return (lambda v: LEFT + (v - lo) / span * (W - LEFT - RIGHT)), lo, lo + span
 
 
-def _axis(x, lo, hi, y, width):
-    out = [f'<line class="ax" x1="150" x2="{width - 30}" y1="{y}" y2="{y}"/>']
+def _axis(x, lo, hi):
+    out = [f'<line class="ax" x1="{LEFT}" x2="{W - RIGHT}" y1="{BASE}" y2="{BASE}"/>']
     for i in range(5):
         v = lo + (hi - lo) * i / 4
-        out.append(f'<text x="{x(v):.1f}" y="{y + 18}" text-anchor="middle">{fmt(float(f"{v:.3g}"))}</text>')
+        out.append(f'<text x="{x(v):.1f}" y="{BASE + 36}" text-anchor="middle">{fmt(float(f"{v:.3g}"))}</text>')
     return out
 
 
-def _strip(rows, line=None, line_label="", width=1000):
+def _svg(parts):
+    return f'<svg viewBox="0 0 {W} {H}" role="img">' + "".join(parts) + "</svg>"
+
+
+def _label(at, y, text):
+    """A label beside a vertical line, on whichever side has room."""
+    end = at > W * 0.7
+    return f'<text x="{at + (-12 if end else 12):.1f}" y="{y}" text-anchor="{"end" if end else "start"}">{html.escape(text)}</text>'
+
+
+def _strip(rows, line=None, line_label=""):
     """Rows of dots on one shared axis: [(label, [values])], with an optional vertical line."""
     values = [v for _, vs in rows for v in vs] + ([line] if line is not None else [])
     if not values:
         return ""
-    x, lo, hi = _scale(values, width)
-    height = 46 + 52 * len(rows)
-    out = [f'<svg viewBox="0 0 {width} {height}" role="img">']
+    x, lo, hi = _scale(values)
+    out = []
     for i, (label, vs) in enumerate(rows):
-        y = 36 + 52 * i
-        out.append(f'<text x="0" y="{y + 4}">{html.escape(label)}</text>')
-        out += [f'<circle class="dot" cx="{x(v):.1f}" cy="{y}" r="7"/>' for v in vs]
-    base = height - 26
+        y = TOP + 26 + (BASE - TOP - 26) * (i + 0.5) / len(rows)
+        out.append(f'<text x="0" y="{y + 7:.1f}">{html.escape(label)}</text>')
+        out += [f'<circle class="dot" cx="{x(v):.1f}" cy="{y:.1f}" r="13"/>' for v in vs]
     if line is not None:
-        out.append(f'<line class="thr" x1="{x(line):.1f}" x2="{x(line):.1f}" y1="8" y2="{base}"/>')
-        out.append(_label(x(line), 14, line_label, width))
-    return "".join(out + _axis(x, lo, hi, base, width)) + "</svg>"
+        out.append(f'<line class="thr" x1="{x(line):.1f}" x2="{x(line):.1f}" y1="8" y2="{BASE}"/>')
+        out.append(_label(x(line), 26, line_label))
+    return _svg(out + _axis(x, lo, hi))
 
 
-def _label(at, y, text, width):
-    """A label beside a vertical line, on whichever side has room."""
-    end = at > width * 0.7
-    return f'<text x="{at + (-8 if end else 8):.1f}" y="{y}" text-anchor="{"end" if end else "start"}">{html.escape(text)}</text>'
-
-
-def _pairs(rows, width=1000):
+def _pairs(rows):
     """One row per pair: a line from the low prompt's activation (ring) to the high prompt's (dot)."""
     values = [v for r in rows for v in r]
     if not values:
         return ""
-    x, lo, hi = _scale(values, width)
-    height = 40 + 24 * len(rows)
-    out = [f'<svg viewBox="0 0 {width} {height}" role="img">']
+    x, lo, hi = _scale(values)
+    step = (BASE - TOP) / len(rows)
+    r = max(4.0, min(12.0, step * 0.36))
+    every = 1 if step >= 24 else 5
+    out = []
     for i, (low, high) in enumerate(rows):
-        y = 16 + 24 * i
-        out.append(f'<text x="0" y="{y + 4}">pair {i + 1}</text>')
-        out.append(f'<line class="link" x1="{x(low):.1f}" x2="{x(high):.1f}" y1="{y}" y2="{y}"/>')
-        out.append(f'<circle class="ring" cx="{x(low):.1f}" cy="{y}" r="6"/><circle class="dot" cx="{x(high):.1f}" cy="{y}" r="7"/>')
-    return "".join(out + _axis(x, lo, hi, height - 24, width)) + "</svg>"
+        y = TOP + step * (i + 0.5)
+        if (i + 1) % every == 0 or i == 0:
+            out.append(f'<text x="0" y="{y + 7:.1f}">pair {i + 1}</text>')
+        out.append(f'<line class="link" style="stroke-width:{max(3.0, r * 0.7):.1f}" x1="{x(low):.1f}" x2="{x(high):.1f}" y1="{y:.1f}" y2="{y:.1f}"/>')
+        out.append(f'<circle class="ring" cx="{x(low):.1f}" cy="{y:.1f}" r="{r * 0.85:.1f}"/><circle class="dot" cx="{x(high):.1f}" cy="{y:.1f}" r="{r:.1f}"/>')
+    return _svg(out + _axis(x, lo, hi))
 
 
-def _hist(baseline, effect, width=1000, height=240, bins=24):
+def _hist(baseline, effect, bins=24):
     """The random baseline's effects as a histogram, with this neuron's effect marked."""
     lo, hi = min(min(baseline), effect), max(max(baseline), effect)
     pad = (hi - lo or 1.0) * 0.04
@@ -171,16 +182,16 @@ def _hist(baseline, effect, width=1000, height=240, bins=24):
     counts = [0] * bins
     for v in baseline:
         counts[min(bins - 1, int((v - lo) / step))] += 1
-    x = lambda v: 150 + (v - lo) / (hi - lo) * (width - 180)  # noqa: E731
-    base, top = height - 30, max(counts)
-    out = [f'<svg viewBox="0 0 {width} {height}" role="img">', f'<text x="0" y="{base - 4}">random baseline</text>']
+    x = lambda v: LEFT + (v - lo) / (hi - lo) * (W - LEFT - RIGHT)  # noqa: E731
+    top = max(counts)
+    out = [f'<text x="0" y="{BASE - 8}">random baseline</text>']
     for i, c in enumerate(counts):
         if c:
-            h = c / top * (base - 40)
-            out.append(f'<rect class="bar" x="{x(lo + i * step) + 1:.1f}" y="{base - h:.1f}" width="{max(1.0, x(lo + step) - x(lo) - 2):.1f}" height="{h:.1f}"/>')
-    out.append(f'<line class="hit" x1="{x(effect):.1f}" x2="{x(effect):.1f}" y1="22" y2="{base}"/>')
-    out.append(_label(x(effect), 18, f"this neuron {fmt(float(effect))}", width))
-    return "".join(out + _axis(x, lo, hi, base, width)) + "</svg>"
+            h = c / top * (BASE - TOP - 40)
+            out.append(f'<rect class="bar" x="{x(lo + i * step) + 1:.1f}" y="{BASE - h:.1f}" width="{max(2.0, x(lo + step) - x(lo) - 2):.1f}" height="{h:.1f}"/>')
+    out.append(f'<line class="hit" x1="{x(effect):.1f}" x2="{x(effect):.1f}" y1="{TOP + 6}" y2="{BASE}"/>')
+    out.append(_label(x(effect), TOP, f"this neuron {fmt(float(effect))}"))
+    return _svg(out + _axis(x, lo, hi))
 
 
 def chart(rec):
@@ -229,9 +240,9 @@ def render(rec, request=None):
 <div class="k">Marin Neuron Hunt · {html.escape(rid)} · {html.escape(str(rec.get("date", "")))}</div>
 <h1>{html.escape(neuron_of(rec, request))}{html.escape(str(request.get("side") or ""))}: {html.escape(TYPE_LABEL.get(rec["type"], "experiment"))}
 <span class="v {html.escape(rec["outcome"])}">{html.escape(rec["outcome"])}</span></h1>
-{f'<p class="hyp">{html.escape(hyp)}</p>' if hyp else ""}
-{f'<p class="hyp"><b>{html.escape(found)}</b></p>' if found else ""}
 {f"<figure>{svg}<figcaption>{caption}</figcaption></figure>" if svg else ""}
+{f'<p class="hyp"><b>{html.escape(found)}</b></p>' if found else ""}
+{f'<p class="hyp">{html.escape(hyp)}</p>' if hyp else ""}
 {f'<p>Reason: {html.escape(str(rec["reason"]))}</p>' if rec.get("reason") else ""}
 <div class="tiles">{tiles}</div>
 {f'<h2>Per prompt</h2><div class="scroll"><table><tr>{"".join(f"<th>{html.escape(k.replace(chr(95), chr(32)))}</th>" for k in keys)}</tr>{body}</table></div>{more}' if rows else ""}
