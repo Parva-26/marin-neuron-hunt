@@ -1,0 +1,42 @@
+neuron: L60-N18790
+data: pilot/fineweb-10m-sparse
+label: "word before 'case / situation' (pushes 'situation')"
+positive:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before "situation", "case", "instance(s)" or "scenario", as in "settle my
+    situation?", "this is just the situation with", "In this case", "even soon after your situation is
+    shut", "in some instances", and its output pushes " situation", " Situation", " situations" (logit lens
+    top) while pushing down " cases" and " case". 95.7% of its 23 strong firings are before situation /
+    case / instance / scenario / circumstance / event, but they come from only 9 documents (9 from one).
+    The threshold is passed 68% of the time before " case" (2,828 positions) and 55% before " cases",
+    but only 5% before " situation", 7% before " instance", 10% before " scenario" and 11% before
+    " event", against 0-8% before other nouns such as " example", " way", " matter", " context" or
+    " order". 16.1% of its 18,835 threshold firings are before one of these words.
+  fires_on: "the word right before 'case(s)', 'situation', 'instance(s)' or 'scenario'"
+  not_on: >-
+    positions before other nouns such as " example" (5% pass), " way" (1%), " time" (0%), " problem"
+    (1%) or " order" (6%). The deep tier has only 2 usable positions, and neither passes. Otherwise
+    untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: mixed
+  explanation: >-
+    A faint side (peak -29.75 against +776) spread over 156 documents for its 207 strong firings. Its top
+    firings are scattered: subword pieces of names ("Ha|iley", "Re|imer", "Gu|aroa"), "’t" contractions,
+    a hyphen in a Bible verse range, and number pieces. Only 0.5% of its strong firings and 0.4% of its 909
+    threshold firings are before the positive side's nouns, and no other cue covers the side.
+  fires_on: "weakly and loosely: subword pieces of names, contractions and number pieces"
+  not_on: untested
+  evidence: [2, 5, 6, 9, 16]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side anticipates 'case / situation'; the negative side is unclear, so no shared job is
+  claimed.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
