@@ -1,0 +1,42 @@
+neuron: L60-N24392
+data: pilot/fineweb-10m-sparse
+label: "word before 'than' (pushes 'compared / rather')"
+positive:
+  status: explained
+  confidence: high
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before " than" or " compared (to)", as in "Silver is more affordable than
+    gold", "nothing is more critical than", "rather than hiding", "a much better option for the creditor
+    compared to", and its output pushes " compared", " Compared", " compare", " rather" (logit lens top)
+    while pushing down "Than" / " than". The threshold is passed 90% of the time before " than" (10,031
+    positions): 92% after a comparative word (more, less, better, other, -er words) and 88% after any
+    other word. It is passed 11% of the time before " compared", 4% before " rather", 1% before
+    " instead", and 0% before " as" or " like". 93.6% of its 47 strong firings (33 documents) and 47.6%
+    of its 19,392 threshold firings are before than / compared / rather.
+  fires_on: "the word right before 'than' (and before 'compared to')"
+  not_on: >-
+    comparative words not followed by these (4% of 39,551 pass), positions before " as" (0%), " like"
+    (0%), " vs" (0%) or " instead" (1%). In the deep tier both positions before "than" pass (+63.3 "other
+    than", +38.0 "nothing more than"). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: mixed
+  explanation: >-
+    Almost invisible in the data: the neuron's scale is large (25.0), so its weak negative values (peak
+    -32 against +1240) fall out of the sparse tier; 31 of its 32 negative exemplars are not stored there
+    (each checked against the full row groups: all are below the top-64 cut-off), and only 1 stored
+    firing passes the negative threshold. The exemplars are scattered subword pieces ("fron|tr|unner",
+    "V|olumes", "V|iki", a phone number), so no cue can be named.
+  fires_on: "weakly: scattered subword pieces (from exemplars only)"
+  not_on: untested
+  evidence: [22]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side anticipates 'than'; the negative side is too weak to name, so no shared job is
+  claimed.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
