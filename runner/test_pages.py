@@ -101,8 +101,17 @@ class TestRender(unittest.TestCase):
 
     def test_title_subheading_and_slug(self):
         r = rec(request="L63-N11058-001", outcome="refuted")
-        self.assertEqual(pages.title(r, dict(neuron="L63-N11058", side="+")), "L63-N11058+ activation test: refuted")
-        self.assertEqual(pages.title(rec(request="capitulation-screen-001", type="custom")), "capitulation-screen experiment: confirmed")
+        request = dict(neuron="L63-N11058", side="+")
+        # A title written in titles.yaml wins: plain words, not ids.
+        self.assertEqual(pages.title(r, request), "Layer 63 neuron is not a legal-boilerplate digit neuron")
+        self.assertEqual(pages.title(rec(request="L49-N24410-001")), "Accident vs purpose neuron found in layer 49")
+        self.assertEqual(pages.technical(r, request), "L63-N11058+ activation test")
+        # With none written, the neuron's label from its explanation; with no explanation, the ids.
+        self.assertEqual(pages.label_of("L49-N24410"), "attributing malicious or hidden intent")
+        with mock.patch.object(pages, "label_of", return_value="weekday names"):
+            self.assertEqual(pages.title(rec(request="L9-N7-001", outcome="refuted")), "Layer 9 neuron: weekday names (refuted)")
+        self.assertEqual(pages.title(rec()), "Layer 1 neuron activation test: confirmed")
+        self.assertEqual(pages.title(rec(request="some-screen-001", type="custom")), "some-screen experiment: confirmed")
         self.assertEqual(pages.slug(r), "marin-hunt-l63-n11058-001")
         self.assertEqual(pages.subheading(r, dict(hypothesis="  It fires\n on digits. ")), "It fires on digits.")
         self.assertEqual(pages.subheading(r), "100% of the should-fire prompts were above the threshold and 50% of the should-not-fire prompts were below it.")
@@ -120,14 +129,18 @@ class TestPublish(unittest.TestCase):
         self.assertEqual(fake.calls[2][1]["visibility"], "public")
         self.assertEqual(fake.calls[2][1]["files"], [{"path": "index.html", "staged_sha": "sha1"}])
         self.assertEqual(fake.calls[3][1]["visibility"], "public")
-        self.assertIn("<h1>L1-N2+", fake.uploaded)
+        self.assertIn("<h1>Layer 1 neuron activation test: confirmed</h1>", fake.uploaded)
+        self.assertIn('<p class="tech">L1-N2+ activation test', fake.uploaded)
 
     def test_a_rerun_updates_the_same_space_and_makes_it_public_again(self):
-        fake = FakeSpacesheep(existing={"id": "uuid-old", "url": "https://spacesheep.dev/@lab/marin-hunt-l1-n2-001"})
+        fake = FakeSpacesheep(existing={"id": "uuid-old", "url": "https://spacesheep.dev/@lab/marin-hunt-l1-n2-001",
+                                        "head": {"id": "v7"}})
         out = pages.publish_record(rec(), client=spacesheep.Client("ss_x", opener=fake))
         self.assertEqual((out["space_id"], out["created"]), ("uuid-old", False))
         self.assertEqual([c[0] for c in fake.calls], ["get_space", "create_upload", "create_version", "update_space"])
-        self.assertEqual(fake.calls[3][1], dict(space_id="uuid-old", title="L1-N2 activation test: confirmed",
+        # The live version is named as the parent: without it spacesheep refuses a page another key published.
+        self.assertEqual(fake.calls[2][1]["parent"], "v7")
+        self.assertEqual(fake.calls[3][1], dict(space_id="uuid-old", title="Layer 1 neuron activation test: confirmed",
                                                 description=pages.subheading(rec()), visibility="public"))
 
     def test_a_page_that_cannot_be_opened_signed_out_counts_as_not_published(self):
@@ -163,9 +176,29 @@ class TestPublish(unittest.TestCase):
         (url, headers, card), = sent
         self.assertEqual(url, "https://sh.test/api/agent/experiment-cards")
         self.assertEqual(headers["X-agent-secret"], "s")
-        self.assertEqual(card, dict(id="marin-hunt/L1-N2-001", projectId="marin-neuron-atlas", title="L1-N2 activation test: confirmed",
+        self.assertEqual(card, dict(id="marin-hunt/L1-N2-001", projectId="marin-neuron-atlas", title="Layer 1 neuron activation test: confirmed",
                                     subheading=pages.subheading(rec()), at="2026-12-08T00:00:00Z", status="done",
                                     pageUrl=published["url"], spaceId="uuid-new"))
+
+
+    def test_a_written_title_is_sent_as_final_and_an_existing_page_can_be_registered_alone(self):
+        sent = []
+
+        def station_house(req, timeout=None):
+            sent.append(json.loads(req.data))
+            return Response()
+
+        fake = FakeSpacesheep(existing={"id": "uuid-old", "url": "https://spacesheep.dev/@lab/marin-hunt-l49-n24410-001"})
+        r = rec(request="L49-N24410-001", type="contrast")
+        with mock.patch.dict(os.environ, {"STATIONHOUSE_URL": "https://sh.test", "STATIONHOUSE_AGENT_SECRET": "s"}, clear=True):
+            self.assertTrue(pages.register_existing(r, client=spacesheep.Client("ss_x", opener=fake), opener=station_house))
+        (card,) = sent
+        self.assertEqual(card["plainTitle"], "Accident vs purpose neuron found in layer 49")
+        self.assertEqual((card["pageUrl"], card["spaceId"]), ("https://spacesheep.dev/@lab/marin-hunt-l49-n24410-001", "uuid-old"))
+        # Nothing was published: only the page lookup reached spacesheep.
+        self.assertEqual([c[0] for c in fake.calls], ["get_space"])
+        # A result with no page is not registered.
+        self.assertFalse(pages.register_existing(rec(), client=spacesheep.Client("ss_x", opener=FakeSpacesheep()), log=lambda m: None))
 
 
 class TestRecord(unittest.TestCase):

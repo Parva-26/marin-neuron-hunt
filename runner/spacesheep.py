@@ -120,7 +120,12 @@ class Client:
                                                "label": "First publish"})["space"]
             created = True
         else:
-            self.call("create_version", {"space_id": space["id"], "files": files, "label": "Rerun", "background": True})
+            # Naming the live version as the parent lets this key replace a page another key published;
+            # without it spacesheep refuses the save as a conflict.
+            version = {"space_id": space["id"], "files": files, "label": "Rerun", "background": True}
+            if (space.get("head") or {}).get("id"):
+                version["parent"] = space["head"]["id"]
+            self.call("create_version", version)
             created = False
         # Set on every publish, not only the first: a page someone made private goes public again.
         self.call("update_space", {"space_id": space["id"], "title": title, "description": description[:300],
