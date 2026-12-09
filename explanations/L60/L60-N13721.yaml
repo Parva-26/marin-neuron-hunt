@@ -1,0 +1,46 @@
+neuron: L60-N13721
+data: pilot/fineweb-10m-sparse
+label: "next number 7 (+) vs 5–6 (−)"
+positive:
+  status: explained
+  confidence: high
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before the number seven ("7", " seven", "07", " seventh"), as in "within
+    the first 7 days", "no less than seven business days", "filing Chapter 7 or 13", "1903-1957", "May
+    7, 2014", and its output pushes " seven", " Seven", "7", " seventh" (logit lens top). The threshold
+    is passed 51% of the time before "7" (7,056 positions), 43% before "07", 31% before " seven" and 31%
+    before " seventh", against 0-3% before every other digit and 0-1% before the other number words
+    (" one" to " ten"). Before "7" it does not depend on what precedes: 56% after a year prefix such as
+    "195" or "200", 43% after a space, 53% after anything else. 85.2% of its 54 strong firings (44
+    documents) and 28.8% of its 13,832 threshold firings are before 7 / seven / 07 / seventh.
+  fires_on: "the token right before '7', 'seven', '07' or 'seventh'"
+  not_on: >-
+    positions before other digits (0-3% pass) and other number words (0-1%). In the deep tier 3 of the 10
+    positions before 7 / seven pass (+87.8 "MLP 142|7", +41.3, +27.9 "(189|7)"); 7 do not, including
+    three "(201|7)" citation years. Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: explained
+  confidence: weak
+  cue_type: next-token
+  explanation: >-
+    Fires on the token right before a slightly smaller number, mostly 6 or 5, usually on a space or a
+    hyphen, as in "lasts for 6.1 months", "Brandywine went 5-5", "at 6.05am", "the Packers are 6-0",
+    "beam width of 5.8 feet". 57.1% of its 28 strong firings (25 documents) and 58.6% of its 237
+    threshold firings are before 6 / 5 / six / five / 06 / 05, but only 1% of positions before "6" and
+    0.2% before "5" pass the negative threshold. The logit lens down list is not numbers (runs of
+    newlines, " XVI", " XIII").
+  fires_on: "the token right before 6 or 5, mostly a space or hyphen"
+  not_on: >-
+    In the deep tier none of the 14 positions before 6 / six and none of the 18 before 5 / five passes
+    the negative threshold. Otherwise untested.
+  evidence: [1, 2, 10, 12, 15, 16, 18, 26, 31]
+  verification: untested
+relation: variant
+relation_note: >-
+  Both sides sit on the token before a number and split by its value: the positive side before 7, the
+  negative side before 6 or 5.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
