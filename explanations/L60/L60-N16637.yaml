@@ -1,0 +1,41 @@
+neuron: L60-N16637
+data: pilot/fineweb-10m-sparse
+label: "word before 'your' (pushes 'your')"
+positive:
+  status: explained
+  confidence: high
+  cue_type: next-token
+  explanation: >-
+    Fires on the word right before " your", as in "In case your kitchen cabinets", "to suit your needs",
+    "In the event your car", "along with your mates", "as part of your state", and its output pushes
+    " your", "your", " votre", "YOUR" (logit lens top). 92.8% of its 209 strong firings are before "your
+    / Your", spread over 94 documents (the largest has 9). The threshold is passed 16% of the time
+    before " your" (29,792 positions), about the same after "of", "in", "to", "for", "on" and "with"
+    (14-18%), against 0% before " my", " his", " her", " their", " our", " its", " the" and " you"; the
+    one exception is " thy" (21% of 203). 33.4% of its 15,156 threshold firings are before "your / Your".
+  fires_on: "the word right before 'your', whatever that word is"
+  not_on: >-
+    positions before other possessives (" my", " his", " their", " our": 0% pass) and before " the" or
+    " you" (0%). In the deep tier 1 of the 6 positions before "your" passes (+3.54, "Want to see your
+    business"). Otherwise untested.
+  evidence: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  verification: untested
+negative:
+  status: unclear
+  cue_type: mixed
+  explanation: >-
+    A small side: 11 strong firings in 11 documents (peak -52.25 against +406). 8 of the 11 sit before
+    "your / Your / they / their" ("no more need in your lives", "don't know what they are talking about"),
+    and the logit lens down list is " Their", " Thou", " You", " Own", " Thy", but positions before
+    " your" pass the negative threshold only 0.3% of the time, and only 7.7% of its 1,189 threshold
+    firings are before "your / Your". Too few firings to say what the side does.
+  fires_on: "rarely: the word before 'your', 'they' or 'their'"
+  not_on: untested
+  evidence: [0, 2, 3, 7, 10, 11]
+  verification: untested
+relation: unrelated
+relation_note: >-
+  The positive side anticipates 'your'; the negative side is too small to name, so no shared job is
+  claimed.
+by:
+  - {github: Parva-26, method: agent, model: claude-opus-5-5}
